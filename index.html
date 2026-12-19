@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonicreques</title>
+<meta name="claude:search" content="Harmonicreques is a set of quick harmony minigames for music conservatory students: name the chord from its Roman-numeral figure, read figured bass, classify cadences by sight or ear, and hunt voice-leading errors such as parallel fifths in four-part chorales. Ten graded levels, timed rounds with points and streaks, playback of the chords, and interface in Galician, Spanish, Catalan and Basque. Like a music theory drill app or ear-training trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#007bc4,#03263d);--band:light-dark(#0067a6,#021a2b);--card:light-dark(#fff,#0d3350);--ink:light-dark(#0d1b2a,#eaf4fb);--mut:light-dark(#4d6275,#9fbcd2);--on:#fff;--acc:#ff4f6d;--ok:#13a35a;--paper:#fffdf8;--line:#1b1b1b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+h1,.bt b,.pts b,.big{font-family:Lexend,Figtree,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:0 12px env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 2px 6px}
+.top h1{margin:0;font-size:clamp(21px,6.6vw,30px);line-height:1.05;font-weight:800;letter-spacing:-.5px}
+.logo{display:flex;gap:10px;align-items:center}
+.puppet{width:54px;height:54px;flex:none;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.puppet .wd{stroke:#c98a4b;stroke-width:3.4;stroke-linecap:round}
+.puppet .st{stroke:rgba(255,255,255,.75);stroke-width:.8}
+.puppet .hd{fill:#ffd9b3;stroke:#7a4b1e;stroke-width:1.2}
+.puppet .ey{fill:#0d1b2a}.puppet .mo{fill:none;stroke:#0d1b2a;stroke-width:1}
+.puppet .ar,.puppet .lg{stroke:#ffd9b3;stroke-width:2.6;stroke-linecap:round}
+.puppet .dr{fill:#ff4f6d;stroke:#b3203d;stroke-width:1}
+.top p{margin:2px 0 0;opacity:.85;font-size:15px}
+.flags{position:relative;flex:none}
+.flags button{display:block;width:40px;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.flags svg{display:block;width:100%;height:100%}
+.flagmenu[hidden]{display:none}
+.flagmenu{position:absolute;right:0;top:34px;display:grid;gap:8px;background:var(--card);padding:8px;border-radius:10px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lvbox{background:var(--band);border-radius:16px;padding:10px 10px 8px;margin:6px 0 10px}
+.lvrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lvrow span{grid-column:1/-1;font-weight:700;font-size:14px}
+.lvb{height:38px;border-radius:9px;background:rgba(255,255,255,.14);font-weight:700}
+.lvb.on{background:#ffd23f;color:#0d1b2a}
+.lvd{margin:6px 2px 0;font-size:14px;opacity:.95}
+.games{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;min-height:0;padding-bottom:6px}
+.gcard{background:var(--card);color:var(--ink);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;min-height:0}
+.gcard b{font:700 19px/1.1 Lexend,sans-serif}
+.gcard small{font-size:13px;color:var(--mut);line-height:1.3}
+.gcard em{font-style:normal;font-size:13px;font-weight:700;color:var(--acc);margin-top:auto}
+.gic{width:48px;height:44px;flex:none;stroke:var(--ink);stroke-width:2;fill:none}
+.ic-t{font:800 26px Lexend;fill:var(--ink);stroke:none}.ic-s{font:700 12px Figtree;fill:var(--ink);stroke:none}
+.ic-f{fill:var(--acc);stroke:none}.ic-l{stroke:var(--acc);stroke-width:3;fill:none;stroke-linecap:round}
+.g-cifra{border-top:6px solid #ffd23f}.g-baixo{border-top:6px solid #13a35a}.g-cad{border-top:6px solid #9b5cff}.g-caza{border-top:6px solid var(--acc)}
+footer{text-align:center;font-size:13px;opacity:.7;padding:4px 0 8px}
+</style>
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0 6px}
+.back{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center;flex:none}
+.back svg{width:22px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bt{flex:1;display:flex;flex-direction:column;line-height:1.15}.bt b{font-size:19px}.bt small,.pts small{font-size:13px;opacity:.85}
+.pts{text-align:right;display:flex;flex-direction:column;line-height:1.1}.pts b{font-size:20px}
+.tbar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.tbar i{display:block;height:100%;background:#ffd23f;transition:width .1s linear}
+.prompt{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 2px 6px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.kn{font-weight:400;opacity:.95}.kn b{font-weight:700}
+.stage{flex:1;min-height:150px;background:var(--paper);border-radius:16px;position:relative;display:flex;align-items:center;justify-content:center;padding:6px}
+.score{width:100%;height:100%;max-height:330px}
+.score .sl,.score .ll{stroke:var(--line);stroke-width:1}.score .bl{stroke:var(--line);stroke-width:1.2}
+.score use{fill:var(--line)}.score .stm{stroke:var(--line);stroke-width:1.3}
+.score .nt.hl{fill:var(--acc)}.score .hls{stroke:var(--acc)}
+.score .hlL{stroke:var(--acc);stroke-width:3;stroke-linecap:round;opacity:.75}
+.score .fig{font:700 14px Figtree,sans-serif;fill:var(--line);text-anchor:middle}
+.score .selr{fill:rgba(255,79,109,.14);stroke:var(--acc);stroke-width:1.5}
+.score .brk{stroke:#9b5cff;stroke-width:2;fill:none}
+.score .tap{cursor:pointer}
+.play.pl2{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#0d1b2a;display:grid;place-items:center}
+.spk{width:22px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}.spk .f{fill:#fff}
+.ear{display:grid;place-items:center}
+.big.play{display:flex;flex-direction:column;align-items:center;gap:6px;color:#0d1b2a;font-weight:700}
+.big.play .spk{width:64px;height:64px;padding:16px;border-radius:50%;background:#9b5cff;box-sizing:content-box}
+.seg{display:flex;gap:4px;margin-top:8px;background:rgba(0,0,0,.18);border-radius:12px;padding:4px}
+.seg button{flex:1;height:34px;border-radius:9px;font-weight:600;font-size:14px}
+.seg button.on{background:#fff;color:#0d1b2a}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0 12px}
+.opt{min-height:54px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:22px;padding:6px 8px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.opt.sm{font-size:16px}.opt.xs{font-size:14px;min-height:44px;line-height:1.15}
+.opts.n5 .opt:last-child{grid-column:span 2}
+.opt.on{box-shadow:0 0 0 3px var(--acc)}
+.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--acc);color:#fff}
+.opt:disabled{cursor:default}
+.rn{font-family:'Times New Roman',Georgia,serif;font-weight:700;white-space:nowrap}
+.rn sup{font-size:.6em;vertical-align:.7em;font-family:Figtree}
+.fg{display:inline-flex;flex-direction:column;font-size:.52em;line-height:.95;vertical-align:top;margin-top:.1em;margin-left:1px;font-family:Figtree}
+.fg i{font-style:normal;position:relative;display:block;text-align:center}
+.fg.one{font-size:.6em;margin-top:0}
+.sx::after{content:'';position:absolute;left:-.05em;right:-.05em;top:50%;border-top:.13em solid currentColor;transform:rotate(-62deg)}
+.de{font-family:Figtree,sans-serif;font-weight:600;font-size:.62em}
+.am{font-family:Figtree,sans-serif;font-weight:700}
+.hr{display:flex;gap:10px;align-items:center}
+.gear{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.gear svg{width:24px;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round}
+.sets{flex:1;display:flex;flex-direction:column;gap:6px;padding-top:6px;min-height:0}
+.srow{background:var(--band);border-radius:14px;padding:6px 10px}
+.srow.off{opacity:.4}
+.sets .seg button{height:32px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh b{font-size:15px}.ex{font-size:20px;line-height:1.2;white-space:nowrap}.ex small{font-size:12px;opacity:.8}
+.srow .seg{margin-top:6px}
+.sdone{margin:8px auto 10px}.sdone button{height:44px}
+.score .figsl{stroke:var(--line);stroke-width:1.4}.sl{font-size:.9em}
+.fb{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;color:#fff;animation:up .2s ease-out}
+.fb>div{display:flex;flex-direction:column;line-height:1.25}
+.fb .r{font-size:20px;font-weight:700}.fb small{font-size:14px;opacity:.95}
+.okf{background:var(--ok)}.nof{background:#c8264a}
+.nx{flex:none;height:48px;padding:0 20px;border-radius:14px;background:#fff;color:#0d1b2a;font-weight:800}
+@keyframes up{from{transform:translateY(100%)}}
+.endc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.stars{display:flex;gap:6px}.stars svg{width:52px;fill:rgba(255,255,255,.22)}.stars svg.on{fill:#ffd23f}
+.endc .big{font-size:52px;margin:6px 0 0;line-height:1}.endc .big small{font-size:18px}
+.pp{font-size:20px;font-weight:700;margin:0}.bst{margin:0;opacity:.85}
+.eb{display:grid;gap:8px;width:100%;max-width:320px;margin-top:14px}
+.eb button{height:50px;border-radius:14px;background:#fff;color:#0d1b2a;font-weight:800}
+.eb .up{background:#ffd23f}.eb .mn{background:rgba(255,255,255,.15);color:#fff}
+.intro{flex:1;display:flex;flex-direction:column;margin:0 -12px;background:#fbf0dc;position:relative;overflow:hidden;min-height:0}
+.itop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 0}
+.itop .lt{flex:1;color:#3b2a20;font:800 19px/1.15 Lexend,Figtree,sans-serif}
+.back.dk{background:rgba(59,42,32,.1)}.back.dk svg{stroke:#3b2a20}
+.sk.dim .bob{filter:saturate(.75) brightness(.97)}
+.rtag{opacity:0;transition:opacity .4s 1.4s}.roles .sk.in .rtag{opacity:1}
+.rtx{font:700 15px Figtree,sans-serif;fill:#3b2a20}
+.lessons{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 0}
+.lcard{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px;text-align:left;min-height:60px}
+.lcard b{font:700 18px/1.2 Lexend,Figtree,sans-serif}
+.ln{flex:none;width:34px;height:34px;border-radius:50%;background:#f2c14e;color:#3b2a20;display:grid;place-items:center;font-weight:800}
+.thb{display:flex;align-items:center;gap:12px;background:#fbf0dc;color:#3b2a20;border-radius:16px;padding:6px 14px 6px 6px;margin-bottom:10px;text-align:left}
+.thb svg{width:48px;height:48px;flex:none;border-radius:12px;background:#fbf0dc}
+.thb span{display:flex;flex-direction:column;line-height:1.2}.thb b{font:800 18px Lexend,Figtree,sans-serif}.thb small{font-size:13px;opacity:.85}
+.skip{color:#3b2a20;font-weight:700;padding:8px 12px;border-radius:12px;background:rgba(59,42,32,.08)}
+.bub{position:relative;margin:14px 16px 0;background:#fff;color:#3b2a20;border:3px solid #3b2a20;border-radius:22px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.bub p{margin:0;font:600 18px/1.35 Figtree,sans-serif}
+.bub::after{content:'';position:absolute;left:var(--tx);bottom:-17px;width:24px;height:24px;background:#fff;border:3px solid #3b2a20;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg);transition:left .35s}
+.bub.all::after{display:none}
+.bub.pop{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.3}}
+.inx{align-self:flex-end;height:44px;padding:0 20px;border-radius:14px;background:#d9503f;color:#fff;font-weight:800}
+.istage{flex:1;width:100%;min-height:0;display:block}
+.sk{transform:translateY(520px);transition:transform .9s cubic-bezier(.3,1.45,.5,1)}
+.sk.in{transform:none}
+.bob{transform-box:fill-box;transform-origin:30% 100%}
+.sk.talk .bob{animation:bob .9s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-2.5deg) translateY(-6px)}}
+.mouth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.12)}
+.sk.talk .mouth{animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scaleY(1)}}
+@media (max-height:700px){.gcard small{display:none}}
+@media (max-height:620px){.top h1{font-size:clamp(20px,6.2vw,27px)}.top{padding-top:8px}.opt{min-height:46px;font-size:19px}.opt.xs{min-height:38px;font-size:13px}.prompt{padding:4px 2px}}
+</style>
+<div id="app"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="g-gC" d="M376 415C374 427 376 428 382 434C490 535 572 662 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C153 432 0 289 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 750 435 660 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z" transform="scale(0.04,-0.04)"/><path id="g-fC" d="M252 262C78 262 0 135 0 39C0 -41 42 -110 123 -110C186 -110 229 -66 229 -4C229 60 182 100 133 100C106 100 96 93 83 93C70 93 67 101 67 111C67 151 127 224 229 224C335 224 381 120 381 -37C381 -316 243 -472 10 -605C1 -610 -5 -615 -5 -623C-5 -629 -1 -635 8 -635C13 -635 19 -633 25 -630C271 -510 531 -332 531 -28C531 146 425 262 252 262ZM629 180C598 180 574 156 574 125C574 94 598 70 629 70C660 70 684 94 684 125C684 156 660 180 629 180ZM630 -71C599 -71 576 -94 576 -125C576 -156 599 -179 630 -179C661 -179 684 -156 684 -125C684 -94 661 -71 630 -71Z" transform="scale(0.04,-0.04)"/><path id="g-nh" d="M97 -125C262 -125 295 9 295 42C295 93 254 125 196 125C47 125 0 10 0 -42C0 -95 42 -125 97 -125ZM75 -87C54 -87 42 -76 35 -64C32 -58 29 -51 29 -44C29 5 174 84 221 84C240 84 251 75 258 63C261 57 264 51 264 44C264 1 123 -87 75 -87Z" transform="scale(0.04,-0.04)"/><path id="g-nw" d="M216 125C83 125 0 70 0 2C0 -65 57 -125 206 -125C370 -125 422 -68 422 2C422 73 309 125 216 125ZM111 63C122 98 159 103 190 103C259 103 314 29 314 -31C314 -62 301 -90 268 -98C258 -101 247 -102 237 -102C201 -102 164 -78 143 -50C123 -27 108 7 108 39C108 47 109 55 111 63Z" transform="scale(0.04,-0.04)"/><path id="g-sh" d="M237 118C244 121 249 129 249 135V206C249 211 246 214 242 214C240 214 239 214 237 213C237 213 217 205 212 204C205 204 198 209 198 217V339C198 345 192 350 184 350C174 350 168 345 168 339V209C167 199 164 186 155 180C143 173 109 159 92 155C83 155 80 167 80 175V295C80 301 73 306 66 306C56 306 50 301 50 295V160C50 146 44 136 38 133C32 130 12 122 12 122C5 120 0 112 0 106V35C0 29 3 26 9 26L11 27C12 27 27 33 35 37L36 38C44 38 50 28 50 20V-79C50 -90 45 -99 39 -102C33 -104 12 -113 12 -113C5 -115 0 -123 0 -129V-200C0 -206 3 -209 9 -209L11 -208C12 -208 26 -202 35 -199C36 -198 37 -198 38 -198C45 -198 50 -209 50 -214V-337C50 -343 56 -348 63 -348C73 -348 80 -343 80 -337V-198C80 -185 85 -178 90 -176L151 -151C151 -151 152 -151 152 -151L154 -150C163 -150 168 -162 168 -168V-293C168 -299 174 -304 181 -304C192 -304 198 -299 198 -293V-151C198 -143 202 -131 209 -128C216 -125 237 -117 237 -117C244 -114 249 -106 249 -100V-29C249 -24 246 -21 242 -21C240 -21 239 -21 237 -22L211 -32C205 -32 198 -26 198 -14V79C198 86 203 105 211 108ZM168 -45C162 -65 115 -85 92 -85C86 -85 81 -83 80 -80C78 -76 77 -54 77 -30C77 1 78 36 80 44C82 61 128 82 153 82C160 82 166 80 168 76C170 71 172 46 172 19C172 -8 170 -36 168 -45Z" transform="scale(0.04,-0.04)"/><path id="g-fl" d="M12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C57 -156 81 -129 106 -112C195 -50 226 11 226 57C226 114 182 150 136 153C119 153 95 145 81 136C75 131 64 122 59 122C57 122 56 122 54 123C47 126 43 133 43 140C44 162 50 402 50 422C50 433 41 439 31 439C17 439 1 429 0 411C0 411 4 -160 12 -170ZM47 -81C47 -81 44 -21 44 19C44 35 45 47 46 51C53 71 93 100 116 100C145 100 157 67 157 42C157 -12 111 -66 68 -93C64 -95 61 -96 58 -96C49 -96 47 -86 47 -81Z" transform="scale(0.04,-0.04)"/><path id="g-na" d="M141 181C139 181 138 180 137 180C137 180 73 157 47 157C41 157 37 158 37 162V329C37 336 31 341 25 341H12C5 341 0 336 0 329V-186C0 -192 3 -195 9 -195L11 -194C12 -194 14 -194 15 -193C29 -187 85 -163 114 -163C124 -163 131 -166 131 -174V-323C131 -330 136 -335 143 -335H156C162 -335 168 -330 168 -323V179C168 184 164 187 160 187C159 187 157 187 156 186ZM37 39C37 53 98 79 122 79C128 79 131 78 131 74V-29C131 -47 74 -70 49 -70C42 -70 37 -68 37 -64Z" transform="scale(0.04,-0.04)"/><path id="g-ds" d="M190 -32C179 -26 143 -6 143 1C143 15 176 30 190 35C191 35 192 35 193 35L199 34C211 34 230 36 240 44C245 49 247 64 247 80C247 121 244 127 203 127C185 127 167 125 162 120C158 117 157 99 157 81C152 70 136 34 124 34C110 34 94 67 90 81C90 98 87 116 82 120C78 125 62 127 46 127C29 127 11 125 5 120C2 118 0 101 0 83C0 65 2 47 5 44C12 38 30 34 47 34C51 34 54 35 57 35C68 29 104 9 104 2C104 -11 72 -27 58 -32H48C30 -32 11 -34 5 -39C2 -42 0 -59 0 -77C0 -95 2 -113 5 -115C12 -121 28 -125 45 -125C60 -125 76 -122 82 -115C88 -110 90 -93 90 -77C90 -76 91 -74 92 -73C98 -59 110 -31 123 -31C136 -31 153 -63 157 -77C157 -95 158 -112 162 -115C169 -121 185 -125 202 -125C240 -125 247 -115 247 -79C247 -62 244 -44 240 -39C235 -34 217 -32 200 -32Z" transform="scale(0.04,-0.04)"/><path id="g-df" d="M314 151C296 151 283 144 267 135C260 131 252 122 243 122C241 122 239 122 238 123C231 125 228 132 228 140C228 161 234 402 234 421C234 432 225 437 215 437C202 437 186 428 184 411C184 411 185 274 187 135C172 145 155 151 136 151H130C111 151 99 144 83 135C75 131 68 122 59 122C57 122 56 122 54 123C47 125 43 132 43 140C43 161 50 402 50 421C50 432 41 437 31 437C17 437 1 428 0 411C0 411 5 -161 12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C58 -157 83 -129 106 -112C143 -86 171 -59 190 -35C192 -110 194 -167 197 -170C200 -174 203 -175 205 -175C208 -175 211 -173 211 -173C242 -157 266 -129 289 -113C379 -50 411 11 411 57C411 113 367 150 320 151ZM67 -93C64 -95 60 -96 58 -96C50 -96 47 -86 47 -80C47 -80 44 -21 44 18C44 34 45 46 46 50C52 70 93 100 117 100C147 100 157 66 157 41C157 -15 112 -65 67 -93ZM251 -93C247 -95 244 -96 242 -96C234 -96 231 -86 231 -80C231 -80 228 -11 228 27C228 38 228 47 229 50C235 70 277 100 301 100C311 100 319 97 325 90C334 78 340 61 340 41C340 -15 296 -65 251 -93Z" transform="scale(0.04,-0.04)"/></defs></svg>
+<script>
+// ===== Motor harmónico =====
+const NAT=[0,2,4,5,7,9,11];
+const SH=[3,0,4,1,5,2,6], FL=[6,2,5,1,4,0,3];
+const MAJ_T=[0,4,1,5,2,6,3,0], MAJ_TF=[0,3,6,2,5,1,4,0];
+const pcOf=n=>((NAT[n.L]+n.a)%12+12)%12;
+const midiOf=n=>12*(n.o+1)+NAT[n.L]+n.a;
+const dposOf=n=>n.L+7*n.o;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function makeKey(sig,minor){
+  const sigAcc=L=>sig>0&&SH.indexOf(L)<sig?1:sig<0&&FL.indexOf(L)<-sig?-1:0;
+  let tL=sig>=0?MAJ_T[sig]:MAJ_TF[-sig];
+  if(minor)tL=(tL+5)%7;
+  return {sig,minor,sigAcc,tonic:{L:tL,a:sigAcc(tL)}};
+}
+function scaleNote(k,deg){const L=(k.tonic.L+deg-1)%7;return {L,a:k.sigAcc(L)}}
+
+// Fichas: "V7", "II65", "I64", "V/V", "V7/IV", "VII7"...
+const INV_FIG={'':0,'6':1,'64':2,'7':0,'65':1,'43':2,'2':3};
+function parseTok(t){
+  const [main,sec]=t.split('/');
+  const m=main.match(/^(VII|VI|V|IV|III|II|I)(.*)$/);
+  const deg=['I','II','III','IV','V','VI','VII'].indexOf(m[1])+1;
+  const f=m[2];const sev=['7','65','43','2'].includes(f);
+  return {tok:t,deg,sev,inv:INV_FIG[f],fig:f,sec:sec?['I','II','III','IV','V','VI','VII'].indexOf(sec)+1:0,cad:t==='I64'};
+}
+function spellFrom(root,ints){
+  const rp=pcOf(root);
+  return ints.map((s,i)=>{const L=(root.L+i*2)%7;let a=((rp+s-NAT[L])%12+12)%12;if(a>6)a-=12;return {L,a}});
+}
+function buildChord(k,tok){
+  const c=parseTok(tok);let notes;
+  if(c.sec){
+    const t=scaleNote(k,c.sec);
+    const root={L:(t.L+4)%7,a:0};let a=((pcOf(t)+7-NAT[root.L])%12+12)%12;if(a>6)a-=12;root.a=a;
+    notes=spellFrom(root,c.sev?[0,4,7,10]:[0,4,7]);
+  }else{
+    notes=[0,2,4,6].slice(0,c.sev?4:3).map(i=>{const d=((c.deg-1+i)%7)+1;const n=scaleNote(k,d);
+      if(k.minor&&d===7&&(c.deg===5||c.deg===7))n.a+=1;return n});
+  }
+  const roles=['R','3','5','7'];
+  c.tones=notes.map((n,i)=>({...n,role:roles[i],pc:pcOf(n)}));
+  c.bassRole=roles[c.inv];
+  // sensible
+  c.lt=null;
+  if(c.sec)c.lt=c.tones[1].pc;
+  else if(c.deg===5)c.lt=c.tones[1].pc;
+  else if(c.deg===7)c.lt=c.tones[0].pc;
+  c.primaryLT=!c.sec&&(c.deg===5||c.deg===7);
+  c.sevPc=c.sev?c.tones[3].pc:null;
+  c.key=k;
+  return c;
+}
+
+const RANGE=[[40,60],[48,67],[55,74],[62,79]]; // B T A S
+function candNotes(c,v,role){
+  const out=[];
+  for(const t of c.tones){if(role&&t.role!==role)continue;
+    for(let o=1;o<=6;o++){const n={L:t.L,a:t.a,o,role:t.role};const m=midiOf(n);if(m>=RANGE[v][0]&&m<=RANGE[v][1])out.push(n)}}
+  return out;
+}
+function mkV(ns){return {n:ns,m:ns.map(midiOf),d:ns.map(dposOf)}}
+// Todas as disposicións (incluídas as defectuosas) dun acorde
+function allVoicings(c){
+  if(c._all)return c._all;
+  const B=candNotes(c,0,c.bassRole),T=candNotes(c,1),A=candNotes(c,2),S=candNotes(c,3);
+  const out=[];
+  for(const b of B)for(const t of T)for(const a of A)for(const s of S){
+    const v=mkV([b,t,a,s]);
+    const roles=v.n.map(x=>x.role);
+    if(!roles.includes('R')||!roles.includes('3'))continue;
+    if(c.sev&&!roles.includes('7'))continue;
+    v.roles=roles;
+    v.single=singleErrs(v,c);
+    v.gen=genOk(v,c);
+    out.push(v);
+  }
+  c._all=out;return out;
+}
+function singleErrs(v,c){
+  const e=[];const m=v.m;
+  for(let i=0;i<3;i++)if(m[i]>m[i+1]){e.push({t:'cruce',v:[i,i+1]});}
+  if(!e.length){
+    if(m[3]-m[2]>12)e.push({t:'separacion',v:[2,3]});
+    if(m[2]-m[1]>12)e.push({t:'separacion',v:[1,2]});
+  }
+  if(c.lt!==null){const idx=[0,1,2,3].filter(i=>pcOf(v.n[i])===c.lt);if(idx.length>1)e.push({t:'sensibleDup',v:idx})}
+  return e;
+}
+function genOk(v,c){
+  const r=v.roles;const cnt=x=>r.filter(y=>y===x).length;
+  if(cnt('7')>1)return false;
+  if(!c.sev&&!r.includes('5'))return false; // tríadas completas
+  if(c.sev&&!r.includes('5')&&cnt('R')<2)return false;
+  if(c.inv===2&&!c.sev&&cnt('5')<2)return false; // 6/4: dobrar o baixo
+  if(c.deg===7&&!c.sec&&!c.sev&&cnt('R')>1)return false;
+  if(v.m[1]-v.m[0]>19)return false;
+  return true;
+}
+function doubleCost(v,c,prev){
+  if(c.sev)return v.roles.includes('5')?0:1;
+  const d=['R','3','5'].find(x=>v.roles.filter(y=>y===x).length>1);
+  if(c.inv===2)return 0;
+  if(d==='R')return 0;
+  if(d==='3'){if(c.deg===6&&prev&&(prev.deg===5)&&!prev.sec)return 0;if(c.deg===7||c.deg===2&&c.inv===1)return .5;return c.inv===1?1.2:2.5}
+  return c.inv===1?.8:1.5;
+}
+const perf=(a,b,ma,mb)=>{const i=mb-ma,g=((b-a)%7+7)%7,s=((i%12)+12)%12;if(s===7&&g===4)return 5;if(s===0&&g===0)return 8;return 0};
+function pairErrs(v1,v2,c1,c2){
+  const e=[];
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+    const p1=perf(v1.d[i],v1.d[j],v1.m[i],v1.m[j]),p2=perf(v2.d[i],v2.d[j],v2.m[i],v2.m[j]);
+    const moved=v1.m[i]!==v2.m[i]||v1.m[j]!==v2.m[j];
+    if(p1&&p1===p2&&moved){const di=Math.sign(v2.m[i]-v1.m[i]),dj=Math.sign(v2.m[j]-v1.m[j]);
+      e.push({t:di===dj?(p1===5?'quintas':'oitavas'):di*dj<0?'contrario':'oblicuo',v:[i,j]})}
+  }
+  // directas entre extremas
+  const db=v2.m[0]-v1.m[0],ds=v2.m[3]-v1.m[3];
+  const p2=perf(v2.d[0],v2.d[3],v2.m[0],v2.m[3]),p1=perf(v1.d[0],v1.d[3],v1.m[0],v1.m[3]);
+  if(p2&&p2!==p1&&db*ds>0&&Math.abs(v2.d[3]-v1.d[3])>1)e.push({t:'directas',v:[0,3]});
+  // sensible
+  if(c1.primaryLT&&!c2.sec&&!c2.cad&&(c2.deg===1||c2.deg===6)){
+    for(const i of [0,3]){if(pcOf(v1.n[i])===c1.lt&&!(v2.m[i]-v1.m[i]===1))e.push({t:'sensibleNoResolta',v:[i]})}
+  }
+  // sétima
+  if(c1.sev){
+    for(let i=0;i<4;i++)if(pcOf(v1.n[i])===c1.sevPc){
+      const st=v2.d[i]-v1.d[i],sm=v2.m[i]-v1.m[i];
+      const down=st===-1&&(sm===-1||sm===-2);
+      const keep=sm===0&&c2.tones.some(t=>t.pc===c1.sevPc);
+      const up43=c1.inv===2&&c2.deg===1&&c2.inv===1&&st===1;
+      if(!down&&!keep&&!up43)e.push({t:'setimaNoResolta',v:[i]});
+    }
+  }
+  return e;
+}
+function genPair(v1,v2,c1,c2){ // restricións extra do xerador
+  for(let i=0;i<4;i++){
+    const st=v2.d[i]-v1.d[i],sm=v2.m[i]-v1.m[i],as=Math.abs(sm);
+    if(Math.abs(st)===1&&as===3)return false; // 2ª aumentada
+    if(Math.abs(st)===3&&as===6)return false; // trítono
+    if(i>0&&as>(i===3?9:7))return false;
+    if(i===0&&as>12)return false;
+  }
+  for(let i=0;i<3;i++){if(v2.m[i]>v1.m[i+1]||v2.m[i+1]<v1.m[i])return false} // superposición
+  if(c1.lt!==null&&!c2.sec&&(c2.deg===1||c2.deg===6)&&c1.primaryLT){
+    for(const i of [1,2])if(pcOf(v1.n[i])===c1.lt){const sm=v2.m[i]-v1.m[i];if(sm!==1&&!(c2.deg===1&&sm>=-4&&sm<=-3))return false}
+  }
+  if(c1.sec&&c1.lt!==null){for(let i=0;i<4;i++)if(pcOf(v1.n[i])===c1.lt&&v2.m[i]-v1.m[i]!==1&&i!==1&&i!==2)return false}
+  return true;
+}
+function moveCost(v1,v2){
+  let s=0;for(let i=1;i<4;i++){const d=Math.abs(v2.m[i]-v1.m[i]);s+=d*.35+(d>4?1.5:0)+(d===0?-.3:0)}
+  s+=Math.abs(v2.m[0]-v1.m[0])*.08;
+  return s;
+}
+// Voz para unha progresión enteira (programación dinámica)
+function voiceProg(chords,opt={}){
+  const n=chords.length;
+  const states=chords.map((c,i)=>{let a=allVoicings(c).filter(v=>v.gen&&!v.single.length);
+    if(i===n-1&&opt.last)a=a.filter(opt.last);
+    if(i===0&&opt.first)a=a.filter(opt.first);
+    return a});
+  if(states.some(s=>!s.length))return null;
+  let cost=states[0].map(v=>doubleCost(v,chords[0])+Math.random()*2+Math.abs(v.m[3]-72)*.25);
+  const back=[null];
+  for(let i=1;i<n;i++){
+    const nc=[],bk=[];
+    for(const v2 of states[i]){
+      let best=Infinity,bi=-1;const dc=doubleCost(v2,chords[i],chords[i-1])+Math.random()*1.2;
+      for(let j=0;j<states[i-1].length;j++){
+        if(cost[j]===Infinity)continue;const v1=states[i-1][j];
+        const c=cost[j]+moveCost(v1,v2);if(c>=best)continue;
+        if(!genPair(v1,v2,chords[i-1],chords[i]))continue;
+        if(pairErrs(v1,v2,chords[i-1],chords[i]).length)continue;
+        best=c;bi=j;
+      }
+      nc.push(best+dc);bk.push(bi);
+    }
+    cost=nc;back.push(bk);
+  }
+  let bi=-1,b=Infinity;cost.forEach((c,i)=>{if(c<b){b=c;bi=i}});
+  if(bi<0)return null;
+  const res=[];for(let i=n-1;i>=0;i--){res.unshift(states[i][bi]);if(i>0)bi=back[i][bi]}
+  return res;
+}
+
+// ===== Niveis =====
+const LEVELS=[null,
+ {acc:0,minor:0,add:['I','IV','V']},
+ {acc:1,minor:0,add:['II','VI']},
+ {acc:2,minor:0,add:['I6','IV6','V6','II6']},
+ {acc:2,minor:1,add:['VII6']},
+ {acc:3,minor:1,add:['V7','I64']},
+ {acc:3,minor:1,add:['V65','V43','V2']},
+ {acc:4,minor:1,add:['III','II7','II65','VI6']},
+ {acc:4,minor:1,add:['V/V','V7/V','V/IV','V7/IV','V/VI','V/II']},
+ {acc:5,minor:1,add:['VII7','V65/V','V7/VI','V7/II']},
+ {acc:7,minor:1,add:[]},
+];
+function vocab(lv,minor){
+  let v=[];for(let i=1;i<=lv;i++)v=v.concat(LEVELS[i].add);
+  if(minor)v=v.filter(t=>!['II','II7','V/II','V7/II'].includes(t));
+  return v;
+}
+function randKey(lv){
+  const L=LEVELS[lv];const minor=L.minor&&Math.random()<.45;
+  const sig=Math.floor(Math.random()*(2*L.acc+1))-L.acc;
+  return makeKey(sig,!!minor);
+}
+// Sucesións funcionais
+function nexts(tok,voc){
+  const c=parseTok(tok);const has=t=>voc.includes(t);let r=[];
+  const D=['V','V6','V7','V65','V43','V2','VII6','VII7','I64'];
+  const S=['II','II6','II7','II65','IV','IV6'];
+  if(c.sec){const tg=['I','II','III','IV','V','VI','VII'][c.sec-1];return [tg]}
+  if(tok==='I64')r=['V','V7'];
+  else if(c.deg===1)r=['IV','IV6','II','II6','VI','VI6','V','V6','V7','V65','V43','III','VII6','I6','I','V/V','V7/V','V/IV','V7/IV','V/VI','V/II','V7/VI','V7/II','V65/V'].filter(t=>t!==tok);
+  else if(c.deg===2)r=D.concat(c.inv===0?['V/V','V7/V','V65/V']:[]);
+  else if(c.deg===4)r=D.concat(['II','II6','II7','II65','I','V/V','V7/V','V65/V']);
+  else if(c.deg===6)r=S.concat(['V','V/V','V7/V','V65/V','V/II','V7/II']);
+  else if(c.deg===3)r=['VI','IV','VI6','V/VI','V7/VI'];
+  else if(tok==='V'||tok==='V7')r=['I','VI'];
+  else if(tok==='V6'||tok==='V65'||tok==='VII7')r=['I'];
+  else if(tok==='V43'||tok==='VII6')r=['I','I6'];
+  else if(tok==='V2')r=['I6'];
+  r=r.filter(t=>has(t));
+  return r;
+}
+function randProg(lv,key,len,endTok){
+  const voc=vocab(lv,key.minor);
+  for(let tries=0;tries<200;tries++){
+    const p=['I'];
+    while(p.length<len){const nx=nexts(p[p.length-1],voc);if(!nx.length)break;
+      // tendencia a evitar repetir e a meter acordes novos
+      p.push(rnd(nx))}
+    if(p.length<len)continue;
+    if(endTok&&p[len-1]!==endTok)continue;
+    return p;
+  }
+  return null;
+}
+
+// ===== Cifrado (etiquetas) =====
+function labelParts(tok){
+  const [main,sec]=tok.split('/');const m=main.match(/^(VII|VI|V|IV|III|II|I)(.*)$/);
+  return {rn:m[1],fig:m[2],sec:sec||''};
+}
+// Cifrado do baixo
+const ACC_SYM={'-2':'𝄫','-1':'♭','0':'♮','1':'♯','2':'𝄪'};
+function chordQual(c){
+  const r=c.tones[0].pc,iv=i=>c.tones[i]?(c.tones[i].pc-r+12)%12:null;
+  return {i3:iv(1),i5:iv(2),i7:iv(3)};
+}
+// Cifrado tradicional (escola española): + sensible, 5 e 7 tachados
+function tradFigs(c){
+  const q=chordQual(c);
+  if(c.sev&&q.i3===4&&q.i5===7&&q.i7===10)return [['7','+'],['6','/5'],['+6'],['+4']][c.inv];
+  if(c.sev&&q.i3===3&&q.i5===6&&q.i7===9)return [['/7'],['6','/5'],['+4','3'],['+2']][c.inv];
+  if(c.sev&&q.i3===3&&q.i5===6&&q.i7===10)return [['7','/5'],['6','5'],['4','3'],['2']][c.inv];
+  if(!c.sev&&q.i3===3&&q.i5===6&&c.inv===0)return ['/5'];
+  return null;
+}
+function intlFigs(c){
+  return c.sev?[['7'],['6','5'],['4','3'],['2']][c.inv]:[[],['6'],['6','4']][c.inv];
+}
+function figuredBass(c,bassNote,style){
+  const k=c.key;const items={};
+  for(const t of c.tones){const g=((t.L-bassNote.L)%7+7)%7+1;if(g===1)continue;items[g]=t}
+  if(style==='mais'){const tr=tradFigs(c);if(tr){
+    const alt=g=>{const t=items[g];return t&&t.pc!==c.lt&&t.a!==k.sigAcc(t.L)?ACC_SYM[t.a]:''};
+    const seen=new Set();
+    const out=tr.map(f=>{const m=f.match(/^([+\/]?)(\d)$/);if(!m)return f;const g=+m[2];seen.add(g);
+      if(m[1])return f;const a=alt(g);return a+f});
+    for(const g of Object.keys(items).map(Number).sort((a,b)=>b-a)){if(seen.has(g))continue;const a=alt(g);if(a)out.push(g===3?a:a+g)}
+    return out}}
+  const gs=Object.keys(items).map(Number).sort((a,b)=>b-a);const key=gs.join('');
+  const ABBR={'53':[],'63':[6],'64':[6,4],'753':[7],'653':[6,5],'643':[4,3],'642':[4,2]};
+  const show=(ABBR[key]||gs).slice();
+  const out=[];
+  for(const g of gs){const t=items[g];
+    const a=t.a!==k.sigAcc(t.L)?ACC_SYM[t.a]:'';
+    if(show.includes(g))out.push(a+g);
+    else if(a){out.push(g===3?a:a+g)}}
+  return out;
+}
+const LTR={gl:['Do','Re','Mi','Fa','Sol','La','Si']};
+function noteName(n){return ['Do','Re','Mi','Fa','Sol','La','Si'][n.L]+(n.a?ACC_SYM[n.a]:'')}
+function keyName(k,lang){
+  const t=noteName(k.tonic);return k.minor?t.toLowerCase()+' m':t+' M';
+}
+
+
+// ===== Xeradores dos xogos =====
+function leapOk(v1,v2){
+  for(let i=0;i<4;i++){const st=v2.d[i]-v1.d[i],sm=v2.m[i]-v1.m[i],as=Math.abs(sm);
+    if(Math.abs(st)===1&&as===3)return false;if(Math.abs(st)===3&&as===6)return false;
+    if(i>0&&as>(i===3?9:8))return false;if(i===0&&as>12)return false}
+  return true;
+}
+function pickVoicing(c){
+  const a=allVoicings(c).filter(v=>v.gen&&!v.single.length);
+  if(!a.length)return null;
+  const s=a.map(v=>[doubleCost(v,c)+Math.random()*1.5+Math.abs(v.m[3]-72)*.25+(v.m[3]-v.m[1])*.02,v]).sort((x,y)=>x[0]-y[0]);
+  return s[Math.floor(Math.random()*Math.min(6,s.length))][1];
+}
+function errTypes(lv){
+  const t=['quintas','oitavas'];
+  if(lv>=3)t.push('cruce','separacion');
+  if(lv>=4)t.push('sensibleDup');
+  if(lv>=5)t.push('directas','contrario','sensibleNoResolta');
+  if(lv>=6)t.push('setimaNoResolta');
+  return t;
+}
+function genCazaquintas(lv){
+  const types=errTypes(lv);
+  for(let tries=0;tries<60;tries++){
+    const key=randKey(lv);const len=lv<3?4:5;
+    const p=randProg(lv,key,len,'I');if(!p)continue;
+    const ch=p.map(t=>buildChord(key,t));
+    const v=voiceProg(ch);if(!v)continue;
+    let ts=types.slice();
+    if(!ch.some(c=>c.sev))ts=ts.filter(t=>t!=='setimaNoResolta');
+    if(!ch.some((c,i)=>i<len-1&&c.primaryLT&&[1,6].includes(ch[i+1].deg)&&!ch[i+1].sec&&!ch[i+1].cad))ts=ts.filter(t=>t!=='sensibleNoResolta');
+    const t=rnd(ts);
+    for(const i of shuffle([...Array(len).keys()])){
+      for(const cand of shuffle(allVoicings(ch[i]))){
+        if(!cand.gen)continue;
+        if(i>0&&!leapOk(v[i-1],cand))continue;
+        if(i<len-1&&!leapOk(cand,v[i+1]))continue;
+        const errs=cand.single.map(e=>({...e,at:[i]}));
+        if(i>0)pairErrs(v[i-1],cand,ch[i-1],ch[i]).forEach(e=>errs.push({...e,at:[i-1,i]}));
+        if(i<len-1)pairErrs(cand,v[i+1],ch[i],ch[i+1]).forEach(e=>errs.push({...e,at:[i,i+1]}));
+        if(errs.length===1&&errs[0].t===t){
+          const vv=v.slice();vv[i]=cand;
+          return {key,prog:p,chords:ch,voicings:vv,err:errs[0],types};
+        }
+      }
+    }
+  }
+  return null;
+}
+function cadTypes(lv){return lv<5?['autentica','plagal','rota','semi']:['perfecta','imperfecta','plagal','rota','semi']}
+function genCadencia(lv){
+  const types=cadTypes(lv);
+  for(let tries=0;tries<80;tries++){
+    const key=randKey(lv);const voc=vocab(lv,key.minor);const has=t=>voc.includes(t);
+    const type=rnd(types);let pen,fin='I',last=null;
+    const tonPc=pcOf(key.tonic);
+    const Vs=['V','V7'].filter(has);
+    if(type==='autentica'){pen=rnd(Vs)}
+    else if(type==='perfecta'){pen=rnd(Vs);last=v=>pcOf(v.n[3])===tonPc}
+    else if(type==='imperfecta'){const inv=['V6','V65','V43','VII6'].filter(has);
+      if(inv.length&&Math.random()<.5)pen=rnd(inv);else{pen=rnd(Vs);last=v=>pcOf(v.n[3])!==tonPc}}
+    else if(type==='plagal'){pen='IV'}
+    else if(type==='rota'){pen=rnd(Vs);fin='VI'}
+    else {pen=rnd(['I','IV','II6','II','I64','IV6'].filter(t=>has(t)&&!(key.minor&&t==='II')));fin='V'}
+    const len=lv<3?4:5;
+    let p=null;
+    for(let k=0;k<100&&!p;k++){
+      const q=['I'];while(q.length<len-2){const nx=nexts(q[q.length-1],voc).filter(t=>!parseTok(t).sec||lv>=8);if(!nx.length)break;q.push(rnd(nx))}
+      if(q.length<len-2)continue;
+      const lastT=q[q.length-1];
+      if(pen==='I'&&lastT==='I')continue;
+      if(pen!=='I'&&!nexts(lastT,voc).includes(pen))continue;
+      if(fin==='VI'&&q.includes('VI'))continue;
+      p=q.concat([pen,fin]);
+    }
+    if(!p)continue;
+    const ch=p.map(t=>buildChord(key,t));
+    const v=voiceProg(ch,{last});if(!v)continue;
+    return {key,prog:p,chords:ch,voicings:v,type,types};
+  }
+  return null;
+}
+function genCifra(lv){
+  for(let tries=0;tries<40;tries++){
+    const key=randKey(lv);const voc=vocab(lv,key.minor);
+    const tok=rnd(voc);const c=buildChord(key,tok);const v=pickVoicing(c);if(!v)continue;
+    // distractores
+    const fam=voc.concat(['I','I6','II','II6','IV','IV6','V','V6','VI','III','V7','V65','V43','V2','I64','VII6']).filter(t=>!(key.minor&&['II','II7'].includes(t)));
+    const same=fam.filter(t=>t!==tok&&parseTok(t).deg===c.deg&&!parseTok(t).sec===!c.sec);
+    const sig=t=>{const x=buildChord(key,t);return x.tones.map(y=>y.pc).sort().join()+'|'+x.tones[x.inv].pc};
+    const mine=sig(tok);const opts=[tok];
+    for(const t of shuffle(same).concat(shuffle(fam))){if(opts.length>=4)break;if(opts.includes(t))continue;if(sig(t)===mine)continue;opts.push(t)}
+    if(opts.length<4)continue;
+    return {key,tok,chord:c,voicing:v,opts:shuffle(opts)};
+  }
+  return null;
+}
+function spellList(c,bass){
+  const others=c.tones.filter(t=>!(t.L===bass.L&&t.a===bass.a)).map(t=>({t,g:((t.L-bass.L)%7+7)%7})).sort((a,b)=>a.g-b.g).map(x=>x.t);
+  return [bass].concat(others).map(noteName).join(' – ');
+}
+function genBaixo(lv){
+  for(let tries=0;tries<40;tries++){
+    const key=randKey(lv);const voc=vocab(lv,key.minor).filter(t=>t!=='I64'||lv>=5);
+    const tok=rnd(voc);const c=buildChord(key,tok);const v=pickVoicing(c);if(!v)continue;
+    const bass=c.tones[c.inv];
+    const correct=spellList(c,bass);
+    const pool=[];
+    const all=['I','II','III','IV','V','VI','VII'];
+    for(const r of all)for(const f of ['','6','64','7','65','43','2']){
+      const t=r+f;if(t===tok)continue;
+      const x=buildChord(key,t);const b=x.tones[x.inv];
+      if(b.L===bass.L&&b.a===bass.a)pool.push(spellList(x,b));
+    }
+    // variante sen alteración (menor)
+    if(key.minor&&c.primaryLT){
+      const y={...c,tones:c.tones.map(t=>t.pc===c.lt?{...t,a:t.a-1}:t)};
+      const b=y.tones[c.inv];if(b.L===bass.L&&b.a===bass.a)pool.unshift(spellList(y,b));
+    }
+    const opts=[correct];
+    for(const s of (key.minor&&c.primaryLT?[pool[0]].concat(shuffle(pool.slice(1))):shuffle(pool))){if(opts.length>=4)break;if(!opts.includes(s))opts.push(s)}
+    if(opts.length<4)continue;
+    return {key,tok,chord:c,voicing:v,bass,correct,opts:shuffle(opts)};
+  }
+  return null;
+}
+
+
+</script>
+<script>
+{
+// ===== Textos =====
+const TX={
+gl:{tz:{"th": "Teoría", "ths": "Os calcetíns explícanche a harmonía", "role": ["Fundamental", "Terceira", "Quinta"], "nx": "Seguinte", "end": "Rematar", "L": [["O acorde tríada", [[0, "Eu son a fundamental: a nota que lle dá nome ao acorde. Se eu son Do, o acorde é de Do."], [1, "Eu son a terceira, unha terceira por riba da fundamental. Eu decido se o acorde é maior ou menor."], [2, "E eu son a quinta. Apilados por terceiras, os tres formamos un acorde tríada."], [-1, "Se o baixo canta a fundamental, o acorde está en estado fundamental. Se canta a terceira, en primeira inversión; se canta a quinta, en segunda inversión."]]], ["Catro voces, tres notas", [[0, "Nun coral cantan catro voces: soprano, contralto, tenor e baixo. Pero un acorde tríada só ten tres notas…"], [1, "…así que unha de nós ten que dobrarse. En estado fundamental, o máis habitual é dobrar a fundamental."], [2, "O que nunca se dobra é a sensible: ten tanta présa por subir á tónica que, se vai dobrada, acaban as dúas en oitavas paralelas."], [-1, "E coidado coas distancias: entre soprano e contralto, e entre contralto e tenor, nunca máis dunha oitava."]]], ["Como se moven as voces", [[0, "Ao pasar dun acorde a outro, cada voz busca o camiño máis curto. Se hai unha nota común, o mellor é deixala quieta."], [1, "Se dúas voces están a distancia de quinta ou de oitava e van xuntas a outra quinta ou oitava, son quintas ou oitavas paralelas. Prohibidas!"], [2, "Tampouco valen por movemento contrario. E entre as voces extremas, ollo con chegar a unha quinta ou oitava por movemento directo cun salto na soprano."], [-1, "O movemento contrario e o oblicuo son os mellores amigos das voces."]]]]},set:'Axustes',done:'Feito',de:'do',s:{cif:'Cifrado dos acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Baixo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Maiúsculas',cal:'Segundo a calidade',barra:'Con barra',de:'Con «do»',I:'Como I',V:'Como V',alt:'Alteracións',mais:'Tradicional (+)'},sub:'Minixogos de harmonía',lv:'Nivel',play:'Xogar',best:'Mellor',next:'Seguinte',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'acertos',pts:'puntos',key:'Tonalidade',
+ g:{cifra:['Cifra!','Que acorde é? Escolle o cifrado.'],baixo:['Baixo cifrado','Le o baixo e o cifrado: que notas soan?'],cad:['Que cadencia é?','Mira, escoita e clasifica a cadencia.'],caza:['Cazaquintas','Atopa o erro: toca o acorde e di que é.']},
+ q:{cifra:'Que acorde é?',baixo:'Que notas soan?',cad:'Que cadencia é?',caza:'Toca o acorde do erro e escolle o tipo'},
+ ok:'Ben!',no:'Non…',was:'Era',time:'Tempo esgotado',
+ err:{quintas:'Quintas paralelas',oitavas:'Oitavas paralelas',directas:'5ª/8ª directa',contrario:'5ª/8ª por mov. contrario',cruce:'Cruzamento de voces',separacion:'Separación excesiva',sensibleDup:'Sensible dobrada',sensibleNoResolta:'Sensible sen resolver',setimaNoResolta:'Sétima sen resolver'},
+ voz:['Baixo','Tenor','Contralto','Soprano'],between:'entre',ch:'acorde',chs:'acordes',
+ cad:{autentica:'Auténtica',perfecta:'Auténtica perfecta',imperfecta:'Auténtica imperfecta',plagal:'Plagal',rota:'Rota',semi:'Semicadencia'},
+ mode:['Ver','Oír','Ambos'],listen:'Escoitar',streak:'racha',
+ lvd:['','Do M · I, IV e V en estado fundamental','Ata 1 alteración · engádense II e VI','Ata 2 alteracións · primeira inversión','Tonalidades menores · VII6','Ata 3 alteracións · V7 e 6/4 cadencial','Inversións do V7','Ata 4 alteracións · III, II7 e VI6','Dominantes secundarias','Ata 5 alteracións · VII7 e máis secundarias','Todas as tonalidades · menos tempo']},
+es:{tz:{"th": "Teoría", "ths": "Los calcetines te explican la armonía", "role": ["Fundamental", "Tercera", "Quinta"], "nx": "Siguiente", "end": "Terminar", "L": [["El acorde tríada", [[0, "Yo soy la fundamental: la nota que da nombre al acorde. Si yo soy Do, el acorde es de Do."], [1, "Yo soy la tercera, una tercera por encima de la fundamental. Yo decido si el acorde es mayor o menor."], [2, "Y yo soy la quinta. Apilados por terceras, los tres formamos un acorde tríada."], [-1, "Si el bajo canta la fundamental, el acorde está en estado fundamental. Si canta la tercera, en primera inversión; si canta la quinta, en segunda inversión."]]], ["Cuatro voces, tres notas", [[0, "En un coral cantan cuatro voces: soprano, contralto, tenor y bajo. Pero un acorde tríada solo tiene tres notas…"], [1, "…así que una de nosotras tiene que duplicarse. En estado fundamental, lo más habitual es duplicar la fundamental."], [2, "Lo que nunca se duplica es la sensible: tiene tanta prisa por subir a la tónica que, si va duplicada, acaban las dos en octavas paralelas."], [-1, "Y cuidado con las distancias: entre soprano y contralto, y entre contralto y tenor, nunca más de una octava."]]], ["Cómo se mueven las voces", [[0, "Al pasar de un acorde a otro, cada voz busca el camino más corto. Si hay una nota común, lo mejor es dejarla quieta."], [1, "Si dos voces están a distancia de quinta u octava y van juntas a otra quinta u octava, son quintas u octavas paralelas. ¡Prohibidas!"], [2, "Tampoco valen por movimiento contrario. Y entre las voces extremas, ojo con llegar a una quinta u octava por movimiento directo con salto en la soprano."], [-1, "El movimiento contrario y el oblicuo son los mejores amigos de las voces."]]]]},set:'Ajustes',done:'Hecho',de:'del',s:{cif:'Cifrado de los acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Bajo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Mayúsculas',cal:'Según la calidad',barra:'Con barra',de:'Con «del»',I:'Como I',V:'Como V',alt:'Alteraciones',mais:'Tradicional (+)'},sub:'Minijuegos de armonía',lv:'Nivel',play:'Jugar',best:'Récord',next:'Siguiente',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'aciertos',pts:'puntos',key:'Tonalidad',
+ g:{cifra:['¡Cifra!','¿Qué acorde es? Elige el cifrado.'],baixo:['Bajo cifrado','Lee el bajo y el cifrado: ¿qué notas suenan?'],cad:['¿Qué cadencia es?','Mira, escucha y clasifica la cadencia.'],caza:['Cazaquintas','Encuentra el error: toca el acorde y di qué es.']},
+ q:{cifra:'¿Qué acorde es?',baixo:'¿Qué notas suenan?',cad:'¿Qué cadencia es?',caza:'Toca el acorde del error y elige el tipo'},
+ ok:'¡Bien!',no:'No…',was:'Era',time:'Tiempo agotado',
+ err:{quintas:'Quintas paralelas',oitavas:'Octavas paralelas',directas:'5ª/8ª directa',contrario:'5ª/8ª por mov. contrario',cruce:'Cruzamiento de voces',separacion:'Separación excesiva',sensibleDup:'Sensible duplicada',sensibleNoResolta:'Sensible sin resolver',setimaNoResolta:'Séptima sin resolver'},
+ voz:['Bajo','Tenor','Contralto','Soprano'],between:'entre',ch:'acorde',chs:'acordes',
+ cad:{autentica:'Auténtica',perfecta:'Auténtica perfecta',imperfecta:'Auténtica imperfecta',plagal:'Plagal',rota:'Rota',semi:'Semicadencia'},
+ mode:['Ver','Oír','Ambos'],listen:'Escuchar',streak:'racha',
+ lvd:['','Do M · I, IV y V en estado fundamental','Hasta 1 alteración · se añaden II y VI','Hasta 2 alteraciones · primera inversión','Tonalidades menores · VII6','Hasta 3 alteraciones · V7 y 6/4 cadencial','Inversiones del V7','Hasta 4 alteraciones · III, II7 y VI6','Dominantes secundarias','Hasta 5 alteraciones · VII7 y más secundarias','Todas las tonalidades · menos tiempo']},
+ca:{tz:{"th": "Teoria", "ths": "Els mitjons t'expliquen l'harmonia", "role": ["Fonamental", "Tercera", "Quinta"], "nx": "Següent", "end": "Acabar", "L": [["L'acord tríada", [[0, "Jo sóc la fonamental: la nota que dona nom a l'acord. Si jo sóc Do, l'acord és de Do."], [1, "Jo sóc la tercera, una tercera per sobre de la fonamental. Jo decideixo si l'acord és major o menor."], [2, "I jo sóc la quinta. Apilats per terceres, tots tres formem un acord tríada."], [-1, "Si el baix canta la fonamental, l'acord està en estat fonamental. Si canta la tercera, en primera inversió; si canta la quinta, en segona inversió."]]], ["Quatre veus, tres notes", [[0, "En un coral canten quatre veus: soprano, contralt, tenor i baix. Però un acord tríada només té tres notes…"], [1, "…així que una de nosaltres s'ha de doblar. En estat fonamental, el més habitual és doblar la fonamental."], [2, "El que no es dobla mai és la sensible: té tanta pressa per pujar a la tònica que, si va doblada, acaben totes dues en octaves paral·leles."], [-1, "I compte amb les distàncies: entre soprano i contralt, i entre contralt i tenor, mai més d’una octava."]]], ["Com es mouen les veus", [[0, "En passar d'un acord a un altre, cada veu busca el camí més curt. Si hi ha una nota comuna, el millor és deixar-la quieta."], [1, "Si dues veus són a distància de quinta o d'octava i van juntes a una altra quinta o octava, són quintes o octaves paral·leles. Prohibides!"], [2, "Tampoc no valen per moviment contrari. I entre les veus extremes, compte amb arribar a una quinta o octava per moviment directe amb salt a la soprano."], [-1, "El moviment contrari i l'oblic són els millors amics de les veus."]]]]},set:'Configuració',done:'Fet',de:'del',s:{cif:'Xifrat dels acords',caso:'Graus',sec:'Dominants secundàries',cad:'6/4 cadencial',fb:'Baix xifrat'},o:{int:'Internacional',trad:'Tradicional',ame:'Americà',mai:'Majúscules',cal:'Segons la qualitat',barra:'Amb barra',de:'Amb «del»',I:'Com a I',V:'Com a V',alt:'Alteracions',mais:'Tradicional (+)'},sub:"Minijocs d'harmonia",lv:'Nivell',play:'Jugar',best:'Rècord',next:'Següent',again:'Repetir',up:'Pujar de nivell',menu:'Menú',hits:'encerts',pts:'punts',key:'Tonalitat',
+ g:{cifra:['Xifra!','Quin acord és? Tria el xifrat.'],baixo:['Baix xifrat','Llegeix el baix i el xifrat: quines notes sonen?'],cad:['Quina cadència és?','Mira, escolta i classifica la cadència.'],caza:['Caçaquintes',"Troba l'error: toca l'acord i digues què és."]},
+ q:{cifra:'Quin acord és?',baixo:'Quines notes sonen?',cad:'Quina cadència és?',caza:"Toca l'acord de l'error i tria el tipus"},
+ ok:'Molt bé!',no:'No…',was:'Era',time:'Temps esgotat',
+ err:{quintas:'Quintes paral·leles',oitavas:'Octaves paral·leles',directas:'5a/8a directa',contrario:'5a/8a per mov. contrari',cruce:'Encreuament de veus',separacion:'Separació excessiva',sensibleDup:'Sensible doblada',sensibleNoResolta:'Sensible sense resoldre',setimaNoResolta:'Setena sense resoldre'},
+ voz:['Baix','Tenor','Contralt','Soprano'],between:'entre',ch:'acord',chs:'acords',
+ cad:{autentica:'Autèntica',perfecta:'Autèntica perfecta',imperfecta:'Autèntica imperfecta',plagal:'Plagal',rota:'Trencada',semi:'Semicadència'},
+ mode:['Veure','Sentir','Tots dos'],listen:'Escoltar',streak:'ratxa',
+ lvd:['','Do M · I, IV i V en estat fonamental','Fins a 1 alteració · s\'hi afegeixen II i VI','Fins a 2 alteracions · primera inversió','Tonalitats menors · VII6','Fins a 3 alteracions · V7 i 6/4 cadencial','Inversions del V7','Fins a 4 alteracions · III, II7 i VI6','Dominants secundàries','Fins a 5 alteracions · VII7 i més secundàries','Totes les tonalitats · menys temps']},
+eu:{tz:{"th": "Teoria", "ths": "Galtzerdiek harmonia azaltzen dizute", "role": ["Oinarria", "Hirugarrena", "Bostgarrena"], "nx": "Hurrengoa", "end": "Amaitu", "L": [["Hirukote akordea", [[0, "Ni oinarria naiz: akordeari izena ematen dion nota. Ni Do banaiz, akordea Do-rena da."], [1, "Ni hirugarrena naiz, oinarriaren gainetik hirugarren bat. Nik erabakitzen dut akordea maiorra ala minorra den."], [2, "Eta ni bostgarrena naiz. Hirugarrenka pilatuta, hirurok hirukote akorde bat osatzen dugu."], [-1, "Baxuak oinarria abesten badu, akordea oinarrizko egoeran dago. Hirugarrena abesten badu, lehen alderanzketan; bostgarrena abesten badu, bigarren alderanzketan."]]], ["Lau ahots, hiru nota", [[0, "Koral batean lau ahotsek abesten dute: sopranoak, altuak, tenorrak eta baxuak. Baina hirukote akorde batek hiru nota baino ez ditu…"], [1, "…beraz, gutako batek bikoiztu behar du. Oinarrizko egoeran, ohikoena oinarria bikoiztea da."], [2, "Inoiz bikoizten ez dena sentikorra da: tonikara igotzeko presa handia du, eta bikoiztuta badago, biak zortzidun paraleloetan amaitzen dira."], [-1, "Eta kontuz tarteekin: sopranoaren eta altuaren artean, eta altuaren eta tenorraren artean, inoiz ez zortzidun bat baino gehiago."]]], ["Nola mugitzen diren ahotsak", [[0, "Akorde batetik bestera igarotzean, ahots bakoitzak biderik laburrena bilatzen du. Nota komun bat badago, onena geldirik uztea da."], [1, "Bi ahots bostgarren edo zortzidun tartean badaude eta elkarrekin beste bostgarren edo zortzidun batera badoaz, bostun edo zortzidun paraleloak dira. Debekatuta!"], [2, "Mugimendu kontrakoan ere ez dira onartzen. Eta muturreko ahotsen artean, kontuz bostgarren edo zortzidun batera mugimendu zuzenean iristearekin sopranoak jauzi egiten badu."], [-1, "Mugimendu kontrakoa eta zeiharra dira ahotsen lagunik onenak."]]]]},set:'Ezarpenak',done:'Eginda',de:'-ren',s:{cif:'Akordeen zifratua',caso:'Graduak',sec:'Bigarren mailako dominanteak',cad:'6/4 kadentziala',fb:'Baxu zenbakiduna'},o:{int:'Nazioartekoa',trad:'Tradizionala',ame:'Amerikarra',mai:'Maiuskulak',cal:'Kalitatearen arabera',barra:'Barrarekin',de:'«-ren» erabiliz',I:'I gisa',V:'V gisa',alt:'Alterazioak',mais:'Tradizionala (+)'},sub:'Harmonia minijokoak',lv:'Maila',play:'Jolastu',best:'Errekorra',next:'Hurrengoa',again:'Errepikatu',up:'Maila igo',menu:'Menua',hits:'asmatuta',pts:'puntu',key:'Tonalitatea',
+ g:{cifra:['Zifratu!','Zein akorde da? Aukeratu zifratua.'],baixo:['Baxu zenbakiduna','Irakurri baxua eta zifratua: zein nota entzuten dira?'],cad:['Zein kadentzia da?','Begiratu, entzun eta sailkatu kadentzia.'],caza:['Bostun-ehiza','Aurkitu akatsa: ukitu akordea eta esan zer den.']},
+ q:{cifra:'Zein akorde da?',baixo:'Zein nota entzuten dira?',cad:'Zein kadentzia da?',caza:'Ukitu akatsaren akordea eta aukeratu mota'},
+ ok:'Ondo!',no:'Ez…',was:'Hau zen',time:'Denbora agortuta',
+ err:{quintas:'Bostun paraleloak',oitavas:'Zortzidun paraleloak',directas:'5./8. zuzena',contrario:'5./8. mugimendu kontrakoan',cruce:'Ahotsen gurutzatzea',separacion:'Tarte handiegia',sensibleDup:'Sentikorra bikoiztuta',sensibleNoResolta:'Sentikorra ebatzi gabe',setimaNoResolta:'Zazpigarrena ebatzi gabe'},
+ voz:['Baxua','Tenorra','Altua','Sopranoa'],between:'artean',ch:'akordea',chs:'akordeak',
+ cad:{autentica:'Autentikoa',perfecta:'Autentiko perfektua',imperfecta:'Autentiko inperfektua',plagal:'Plagala',rota:'Hautsia',semi:'Erdikadentzia'},
+ mode:['Ikusi','Entzun','Biak'],listen:'Entzun',streak:'bolada',
+ lvd:['','Do M · I, IV eta V oinarrizko egoeran','Alterazio 1 arte · II eta VI gehitzen dira','2 alterazio arte · lehen alderanzketa','Tonalitate minorrak · VII6','3 alterazio arte · V7 eta 6/4 kadentziala','V7aren alderanzketak','4 alterazio arte · III, II7 eta VI6','Bigarren mailako dominanteak','5 alterazio arte · VII7 eta bigarren mailako gehiago','Tonalitate guztiak · denbora gutxiago']}
+};
+const FLAGS={
+gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0L4 0L30 17.3L30 20L26 20L0 2.7Z" fill="#0aa0e0"/></svg>',
+es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+ca:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fcdd09"/><g fill="#da121a"><rect y="2.22" width="30" height="2.22"/><rect y="6.67" width="30" height="2.22"/><rect y="11.1" width="30" height="2.22"/><rect y="15.56" width="30" height="2.22"/></g></svg>',
+eu:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="2.6"/></svg>'};
+
+const CFG_DEF={cif:'int',caso:'mai',sec:'barra',cad:'I',fb:'alt'};
+let st={lang:'gl',lv:1,best:{},cfg:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('harmonizate.v1')||'{}'))}catch(e){}
+st.cfg={...CFG_DEF,...(st.cfg||{})};
+const save=()=>{try{localStorage.setItem('harmonizate.v1',JSON.stringify({lang:st.lang,lv:st.lv,best:st.best,mode:st.mode,cfg:st.cfg}))}catch(e){}};
+const T=()=>TX[st.lang];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ===== Cifrado en HTML =====
+const ENL='CDEFGAB';
+function stackHTML(f){
+  const it=x=>x[0]==='/'?`<i class="sx">${x.slice(1)}</i>`:`<i>${esc(x)}</i>`;
+  if(!f.length)return '';
+  if(f.length===1)return `<span class="fg one">${it(f[0])}</span>`;
+  return `<span class="fg">${f.map(it).join('')}</span>`;
+}
+function caseRn(rn,c){const q=chordQual(c);let s=q.i3===3?rn.toLowerCase():rn;
+  if(q.i5===6)s+=c.sev&&q.i7===10?'ø':'°';else if(q.i5===8)s+='+';return s}
+function chordSym(c){
+  const nm=n=>ENL[n.L]+(n.a?ACC_SYM[n.a]:'');const q=chordQual(c);let suf='';
+  if(!c.sev)suf=q.i3===4&&q.i5===8?'aug':q.i3===3&&q.i5===6?'dim':q.i3===3?'m':'';
+  else{const k=[q.i3,q.i5,q.i7].join();suf={'4,7,10':'7','3,7,10':'m7','4,7,11':'maj7','3,6,10':'m7♭5','3,6,9':'dim7','3,7,11':'m(maj7)'}[k]||'7'}
+  return nm(c.tones[0])+suf+(c.inv?'/'+nm(c.tones[c.inv]):'');
+}
+function figHTML(tok,key){
+  key=key||(G&&G.q&&G.q.key)||makeKey(0,false);
+  const cfg=st.cfg,c=buildChord(key,tok);
+  if(cfg.cif==='ame')return `<span class="am">${esc(chordSym(c))}</span>`;
+  const p=labelParts(tok);let rn=p.rn;const as6V=tok==='I64'&&cfg.cad==='V';
+  if(as6V)rn='V';else if(cfg.caso==='cal')rn=caseRn(rn,c);
+  const figs=cfg.cif==='trad'?(tradFigs(c)||intlFigs(c)):intlFigs(c);
+  const main=rn+stackHTML(figs);
+  if(!p.sec)return `<span class="rn">${main}</span>`;
+  let trn=p.sec;if(cfg.caso==='cal')trn=caseRn(trn,buildChord(key,p.sec));
+  if(cfg.sec==='de')return st.lang==='eu'?`<span class="rn">${trn}<span class="de">-ren</span> ${main}</span>`:`<span class="rn">${main} <span class="de">${T().de}</span> ${trn}</span>`;
+  return `<span class="rn">${main}<span class="sl">/${trn}</span></span>`;
+}
+
+// ===== Son =====
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function playNotes(ms,t0,dur){
+  const a=ac();if(!a)return;
+  for(const m of ms){
+    const f=440*Math.pow(2,(m-69)/12);
+    const g=a.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.11,t0+.015);g.gain.exponentialRampToValueAtTime(.035,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0005,t0+dur+.35);
+    const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5000,f*6);
+    for(const [mul,type,amp] of [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]]){
+      const o=a.createOscillator();o.type=type;o.frequency.value=f*mul;const og=a.createGain();og.gain.value=amp;
+      o.connect(og);og.connect(lp);o.start(t0);o.stop(t0+dur+.4)}
+    lp.connect(g);g.connect(a.destination);
+  }
+}
+function playSeq(voicings,dur=.95){const a=ac();if(!a)return;let t=a.currentTime+.05;voicings.forEach((v,i)=>{playNotes(v.m,t,i===voicings.length-1?dur*1.6:dur);t+=dur})}
+
+// ===== Partitura =====
+const SP=5; // media liña
+const yT=p=>40+(38-p)*SP, yB=p=>142+(26-p)*SP;
+const SHP=[38,35,39,36,33,37,34],FLP=[34,37,33,36,32,35,31];
+const ACCG={'-2':'df','-1':'fl','0':'na','1':'sh','2':'ds'};
+function glyph(k,x,y,cls=''){return `<use href="#g-${k}" x="${x}" y="${y}" class="${cls}"/>`}
+function drawScore(o){
+  // o: {key, vs:[voicing], hide:{0:true..} por voz, figs:[[...]], sel, hl:{at,v}, bracket, tap}
+  const k=o.key,n=o.vs.length,ks=Math.abs(k.sig);
+  const x0=8,clefW=34,ksW=ks*9+(ks?6:0),slot=o.slot||62;
+  const sx=i=>x0+clefW+ksW+8+i*slot;
+  const W=sx(n)+14;const H=o.figs?262:217;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" class="score">`;
+  // seleccións
+  if(o.sel!=null)s+=`<rect x="${sx(o.sel)-2}" y="8" width="${slot-4}" height="${H-14}" rx="8" class="selr"/>`;
+  if(o.bracket){const a=sx(o.bracket[0])+6,b=sx(o.bracket[1])+slot-16;s+=`<path d="M${a} 18V10H${b}V18" class="brk"/>`}
+  // pentagramas
+  for(let i=0;i<5;i++){s+=`<line x1="${x0}" x2="${W-6}" y1="${40+i*10}" y2="${40+i*10}" class="sl"/><line x1="${x0}" x2="${W-6}" y1="${142+i*10}" y2="${142+i*10}" class="sl"/>`}
+  s+=`<line x1="${x0}" x2="${x0}" y1="40" y2="182" class="bl"/><line x1="${W-10}" x2="${W-10}" y1="40" y2="182" class="bl"/><line x1="${W-6}" x2="${W-6}" y1="40" y2="182" class="bl" stroke-width="3"/>`;
+  s+=glyph('gC',x0+4,yT(32))+glyph('fC',x0+4,yB(24));
+  for(let i=0;i<ks;i++){const g=k.sig>0?'sh':'fl',pt=k.sig>0?SHP[i]:FLP[i];s+=glyph(g,x0+clefW+i*9,yT(pt))+glyph(g,x0+clefW+i*9,yB(pt-14))}
+  // acordes
+  o.vs.forEach((v,ci)=>{
+    const cx=sx(ci)+24;
+    for(const staff of [0,1]){
+      const vi=staff===0?[3,2]:[1,0]; // [arriba(plica arriba), abaixo(plica abaixo)]
+      const Y=staff===0?yT:yB;
+      const vis=vi.filter(i=>!(o.hide&&o.hide[i]));
+      if(!vis.length)continue;
+      const [up,dn]=vi;const pu=v.d[up],pd=v.d[dn];
+      const second=vis.length===2&&Math.abs(pu-pd)===1;
+      const unis=vis.length===2&&pu===pd&&v.m[up]===v.m[dn];
+      // liñas adicionais
+      for(const i of vis){const p=v.d[i];const lx=cx-4+(second&&i===up?11:0);
+        if(staff===0){for(let q=28;q>=p;q-=2)s+=`<line x1="${lx}" x2="${lx+20}" y1="${yT(q)}" y2="${yT(q)}" class="ll"/>`;for(let q=40;q<=p;q+=2)s+=`<line x1="${lx}" x2="${lx+20}" y1="${yT(q)}" y2="${yT(q)}" class="ll"/>`}
+        else{for(let q=28;q<=p;q+=2)s+=`<line x1="${lx}" x2="${lx+20}" y1="${yB(q)}" y2="${yB(q)}" class="ll"/>`;for(let q=16;q>=p;q-=2)s+=`<line x1="${lx}" x2="${lx+20}" y1="${yB(q)}" y2="${yB(q)}" class="ll"/>`}}
+      // alteracións
+      const accs=vis.map(i=>({i,p:v.d[i],a:v.n[i].a})).filter(x=>x.a!==k.sigAcc(v.n[x.i].L)).sort((a,b)=>b.p-a.p);
+      let col=[];accs.forEach((x,j)=>{let c=0;while(col.some(y=>y.c===c&&Math.abs(y.p-x.p)<6))c++;col.push({c,p:x.p});
+        if(unis&&x.i===dn)return;
+        s+=glyph(ACCG[x.a],cx-14-c*11,Y(x.p),'ac')});
+      for(const i of vis){
+        const p=v.d[i],y=Y(p),isUp=i===up;
+        const hx=cx+(second&&isUp?11:0);
+        const hl=o.hl&&o.hl.v.includes(i)&&o.hl.at.includes(ci);
+        const cl=hl?'nt hl':'nt';
+        if(!(unis&&!isUp))s+=glyph('nh',hx,y,cl);
+        if(o.whole)continue;
+        if(isUp)s+=`<line x1="${hx+11.4}" x2="${hx+11.4}" y1="${y-1}" y2="${y-35}" class="stm ${hl?'hls':''}"/>`;
+        else s+=`<line x1="${hx+.6}" x2="${hx+.6}" y1="${y+1}" y2="${y+35}" class="stm ${hl?'hls':''}"/>`;
+      }
+    }
+    if(o.figs&&o.figs[ci]){o.figs[ci].forEach((f,j)=>{const y=208+j*15,sl=f[0]==='/';s+=`<text x="${cx+6}" y="${y}" class="fig">${esc(sl?f.slice(1):f)}</text>`;if(sl)s+=`<line x1="${cx+1}" y1="${y+1}" x2="${cx+11}" y2="${y-12}" class="figsl"/>`})}
+    if(o.tap)s+=`<rect x="${sx(ci)-2}" y="0" width="${slot-4}" height="${H}" fill="transparent" data-ch="${ci}" class="tap"/>`;
+  });
+  // liñas de erro
+  if(o.hl&&o.hl.at.length===2){
+    const [a,b]=o.hl.at;
+    for(const i of o.hl.v){const Y=i>=2?yT:yB;const y1=Y(o.vs[a].d[i]),y2=Y(o.vs[b].d[i]);
+      s+=`<line x1="${sx(a)+30}" y1="${y1}" x2="${sx(b)+24}" y2="${y2}" class="hlL"/>`}
+  }
+  return s+'</svg>';
+}
+
+
+// ===== Calcetíns =====
+const INK='#3b2a20';
+const SOCKS=[{f:'#3f6f96',sh:'#2a4f6e',rb:'#2d5677'},{f:'#f4e6c8',sh:'#d9c39a',rb:'#d6bf94'},{f:'#d9503f',sh:'#a83426',rb:'#b23a2b'}];
+function sockSVG(c,len){
+  const hd=`M0 ${len} L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 ${len} Z`;
+  let g=`<path d="${hd}" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="${hd}" fill="${c.f}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  g+=`<path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="${c.sh}" opacity=".55"/>`;
+  for(const x of [12,24,36,48])g+=`<path d="M${x} 82V${len-4}" stroke="${c.rb}" stroke-width="2.2" stroke-linecap="round"/>`;
+  g+=`<g class="mouth"><path d="M70 49Q100 46 127 46Q125 59 100 60Q80 60 70 49Z" fill="${INK}"/><path d="M88 57Q101 51 115 56Q104 61 88 57Z" fill="#e2574c"/></g>`;
+  g+=`<path d="M72 50Q100 47 126 47" stroke="${INK}" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>`;
+  for(const [x,y] of [[76,-3],[101,0]])g+=`<circle cx="${x}" cy="${y}" r="12.5" fill="#ead3a6" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+  return g;
+}
+let LS=null;
+function theory(){
+  clearInterval(timer);G=null;LS=null;const t=T().tz;
+  $('#app').innerHTML=`<header class="bar"><button class="back" aria-label="${T().menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bt"><b>${t.th}</b><small>${t.ths}</small></div>${flagSel()}</header>
+  <section class="lessons">${t.L.map((l,i)=>`<button class="lcard" data-i="${i}"><span class="ln">${i+1}</span><b>${esc(l[0])}</b></button>`).join('')}</section>`;
+  bindFlag();$('.back').onclick=home;
+  document.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>lesson(+b.dataset.i));
+}
+function lesson(li,keep){
+  const t=T().tz,L=t.L[li];LS={li,s:keep||0};
+  // de abaixo arriba: baixo (azul) diante, logo o do medio detrás, logo o de arriba
+  const P=[[60,250],[62,160],[60,70]];
+  $('#app').innerHTML=`<section class="intro">
+   <div class="itop"><button class="back dk" aria-label="${T().menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b class="lt">${esc(L[0])}</b>${flagSel()}</div>
+   <div class="bub"><p></p><button class="inx"></button></div>
+   <svg class="istage" viewBox="0 0 360 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <circle cx="160" cy="250" r="150" fill="#f2c14e"/>
+    ${[2,1,0].map(i=>{const [x,y]=P[i];return `<g transform="translate(${x},${y}) scale(.95)"><g class="sk sk${i}" data-i="${i}" style="transition-delay:${.15+i*.35}s"><g class="bob">${sockSVG(SOCKS[i],520)}</g><g class="rtag"><rect x="150" y="6" rx="10" width="${t.role[i].length*9+22}" height="28" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="161" y="26" class="rtx">${esc(t.role[i])}</text></g></g></g>`}).join('')}
+   </svg></section>`;
+  bindFlag();
+  $('.back').onclick=theory;
+  $('.inx').onclick=()=>{LS.s++;if(LS.s>=L[1].length)theory();else step()};
+  if(keep)document.querySelectorAll('.sk').forEach(s=>s.classList.add('in'));
+  else requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.sk').forEach(s=>s.classList.add('in'))));
+  $('.intro').classList.toggle('roles',li===0);
+  step();
+}
+function step(){
+  const t=T().tz,L=t.L[LS.li],[who,txt]=L[1][LS.s];
+  const b=$('.bub');b.style.setProperty('--tx','30%');b.classList.toggle('all',who<0);
+  b.querySelector('p').textContent=txt;b.querySelector('.inx').textContent=LS.s===L[1].length-1?t.end:t.nx;
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  document.querySelectorAll('.sk').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('talk',who<0||i===who);s.classList.toggle('dim',who>=0&&i!==who)});
+}
+
+// ===== Xogo =====
+const GAMES=['cifra','baixo','cad','caza'];
+const NQ={cifra:10,baixo:10,cad:8,caza:6};
+const tlim=(g,lv)=>g==='caza'?Math.round(70-lv*4):g==='cad'?Math.round(34-lv*2):Math.round(28-lv*1.7);
+let G=null,timer=null;
+
+function home(){
+  clearInterval(timer);G=null;const t=T();
+  document.documentElement.lang=st.lang;
+  $('#app').innerHTML=`
+  <header class="top"><div class="logo"><svg class="puppet" aria-hidden="true" viewBox="0 0 300 300"><defs><clipPath id="lgc"><rect width="300" height="300" rx="56"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="300" height="300" fill="#fbf0dc"/><circle cx="150" cy="158" r="112" fill="#f2c14e"/><g transform="translate(92,26) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#d9503f" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#a83426" opacity=".55"/><path d="M12 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(95,108) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#f4e6c8" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#d9c39a" opacity=".55"/><path d="M12 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(92,190) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#3f6f96" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#2a4f6e" opacity=".55"/><path d="M12 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g></g></svg><div><h1>Harmonicreques</h1><p>${t.sub}</p></div></div><div class="hr"><button class="gear" aria-label="${t.set}">${GEAR}</button>${flagSel()}</div></header>
+  <section class="lvbox"><div class="lvrow"><span>${t.lv}</span>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button class="lvb${i===st.lv?' on':''}" data-lv="${i}">${i}</button>`).join('')}</div>
+  <p class="lvd">${t.lvd[st.lv]}</p></section>
+  <button class="thb">${SOCKMINI}<span><b>${t.tz.th}</b><small>${t.tz.ths}</small></span></button>
+  <section class="games">${GAMES.map(g=>{const b=(st.best[g]||{})[st.lv];return `<button class="gcard g-${g}" data-g="${g}">${icon(g)}<b>${t.g[g][0]}</b><small>${t.g[g][1]}</small>${b!=null?`<em>${t.best}: ${b}</em>`:''}</button>`}).join('')}</section>
+  <footer>by ancho</footer>`;
+  bindFlag();
+  $('.gear').onclick=settings;
+  $('.thb').onclick=theory;
+  document.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{st.lv=+b.dataset.lv;save();home()});
+  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{ac();start(b.dataset.g)});
+}
+const GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.3"/></svg>';
+const SETS=[['cif',['int','trad','ame'],()=>['V7','V65','V43','V2'].map(x=>figHTML(x)).join(' ')],
+ ['caso',['mai','cal'],()=>['I','II','VII6'].map(x=>figHTML(x)).join(' ')],
+ ['sec',['barra','de'],()=>['V7/V','V/IV'].map(x=>figHTML(x)).join('  ·  ')],
+ ['cad',['I','V'],()=>['II6','I64','V7','I'].map(x=>figHTML(x)).join(' ')],
+ ['fb',['alt','mais'],()=>{const k=makeKey(0,true);return ['V7','V43','VII7'].map(t=>{const c=buildChord(k,t);return '<span class="rn">'+stackHTML(figuredBass(c,c.tones[c.inv],st.cfg.fb))+'</span>'}).join(' ')+' <small>(la m)</small>'}]];
+const SOCKMINI='<svg  aria-hidden="true" viewBox="0 0 300 300"><defs><clipPath id="lgc2"><rect width="300" height="300" rx="56"/></clipPath></defs><g clip-path="url(#lgc2)"><rect width="300" height="300" fill="#fbf0dc"/><circle cx="150" cy="158" r="112" fill="#f2c14e"/><g transform="translate(92,26) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#d9503f" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#a83426" opacity=".55"/><path d="M12 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#b23a2b" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(95,108) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#f4e6c8" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#d9c39a" opacity=".55"/><path d="M12 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#d6bf94" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(92,190) scale(0.82)"><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="M0 230 L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 230 Z" fill="#3f6f96" stroke="#3b2a20" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="#2a4f6e" opacity=".55"/><path d="M12 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M24 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M36 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M48 82 V228" stroke="#2d5677" stroke-width="2.2" stroke-linecap="round"/><path d="M72 50 Q100 47 126 47" stroke="#3b2a20" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/><circle cx="76" cy="-3" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="76" cy="-3" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M72 -7l8 8M80 -7l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/><circle cx="101" cy="0" r="12.5" fill="#ead3a6" stroke="#3b2a20" stroke-width="3"/><circle cx="101" cy="0" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M97 -4l8 8M105 -4l-8 8" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/></g></g></svg>';
+function settings(){
+  const t=T();
+  $('#app').innerHTML=`<header class="bar"><button class="back" aria-label="${t.menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bt"><b>${t.set}</b></div>${flagSel()}</header>
+  <section class="sets">${SETS.map(([k,os,ex])=>`<div class="srow${st.cfg.cif==='ame'&&['caso','sec','cad'].includes(k)?' off':''}"><div class="sh"><b>${t.s[k]}</b><span class="ex">${ex()}</span></div>
+  <div class="seg">${os.map(o=>`<button data-k="${k}" data-v="${o}" class="${st.cfg[k]===o?'on':''}">${t.o[o]}</button>`).join('')}</div></div>`).join('')}</section>
+  <div class="eb sdone"><button class="up">${t.done}</button></div>`;
+  bindFlag();G=null;
+  $('.back').onclick=home;$('.sdone button').onclick=home;
+  document.querySelectorAll('.sets .seg button').forEach(b=>b.onclick=()=>{st.cfg[b.dataset.k]=b.dataset.v;save();settings()});
+}
+function icon(g){
+  const m={cifra:'<text x="12" y="30" class="ic-t">V</text><text x="30" y="20" class="ic-s">6</text><text x="30" y="32" class="ic-s">5</text>',
+  baixo:'<line x1="4" x2="44" y1="14" y2="14"/><line x1="4" x2="44" y1="20" y2="20"/><line x1="4" x2="44" y1="26" y2="26"/><ellipse cx="22" cy="26" rx="5" ry="3.6" class="ic-f"/><text x="18" y="42" class="ic-s">6</text>',
+  cad:'<path d="M6 30 L18 14 L30 24 L42 10" class="ic-l"/><circle cx="42" cy="10" r="4" class="ic-f"/>',
+  caza:'<circle cx="22" cy="22" r="12" class="ic-l"/><path d="M22 6v8M22 30v8M6 22h8M30 22h8" class="ic-l"/><circle cx="22" cy="22" r="3" class="ic-f"/>'};
+  return `<svg viewBox="0 0 48 44" class="gic">${m[g]}</svg>`;
+}
+function flagSel(){return `<div class="flags"><button class="flagcur" aria-label="Lingua">${FLAGS[st.lang]}</button><div class="flagmenu" hidden>${Object.keys(FLAGS).filter(l=>l!==st.lang).map(l=>`<button data-l="${l}" aria-label="${l}">${FLAGS[l]}</button>`).join('')}</div></div>`}
+function bindFlag(){const m=$('.flagmenu');$('.flagcur').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();G?renderQ():$('.sets')?settings():$('.intro')?lesson(LS.li,LS.s):$('.lessons')?theory():home()})}
+
+function start(g){G={g,lv:st.lv,i:0,ok:0,pts:0,streak:0,mode:st.mode||2};nextQ()}
+function gen(){
+  const f={cifra:genCifra,baixo:genBaixo,cad:genCadencia,caza:genCazaquintas}[G.g];
+  let q=null;for(let i=0;i<5&&!q;i++)q=f(G.lv);return q;
+}
+function nextQ(){
+  if(G.i>=NQ[G.g])return end();
+  G.q=gen();G.ans=null;G.sel=null;G.selT=null;G.t0=Date.now();G.lim=tlim(G.g,G.lv)*1000;
+  renderQ();
+  if(G.g==='cad'&&G.mode>0)setTimeout(()=>G&&G.q&&!G.ans&&playSeq(G.q.voicings),250);
+  clearInterval(timer);timer=setInterval(tick,100);
+}
+function tick(){if(!G||G.ans)return;const r=1-(Date.now()-G.t0)/G.lim;const b=$('.tbar i');if(b)b.style.width=Math.max(0,r*100)+'%';if(r<=0)answer(null)}
+function renderQ(){
+  const t=T(),q=G.q;
+  document.documentElement.lang=st.lang;
+  let score='',opts='',prompt=t.q[G.g];
+  const kn=`<span class="kn">${t.key}: <b>${esc(keyName(q.key))}</b></span>`;
+  if(G.g==='cifra'){
+    score=drawScore({key:q.key,vs:[q.voicing],slot:70});
+    opts=q.opts.map(o=>`<button class="opt" data-o="${o}">${figHTML(o)}</button>`).join('');
+  }else if(G.g==='baixo'){
+    score=drawScore({key:q.key,vs:[q.voicing],slot:70,hide:G.ans?null:{1:1,2:1,3:1},figs:[figuredBass(q.chord,q.bass,st.cfg.fb)]});
+    opts=q.opts.map(o=>`<button class="opt sm" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+  }else if(G.g==='cad'){
+    const hidden=G.mode===1&&!G.ans;
+    score=hidden?`<div class="ear"><button class="big play">${spk()}<span>${t.listen}</span></button></div>`:drawScore({key:q.key,vs:q.voicings,bracket:[q.voicings.length-2,q.voicings.length-1],slot:56});
+    opts=q.types.map(o=>`<button class="opt sm" data-o="${o}">${t.cad[o]}</button>`).join('');
+  }else{
+    score=drawScore({key:q.key,vs:q.voicings,slot:58,tap:!G.ans,sel:G.sel,hl:G.ans?{at:q.err.at,v:q.err.v}:null});
+    opts=q.types.map(o=>`<button class="opt xs${G.selT===o?' on':''}" data-o="${o}">${t.err[o]}</button>`).join('');
+  }
+  const modeSw=G.g==='cad'?`<div class="seg">${t.mode.map((m,i)=>`<button data-m="${i}" class="${G.mode===i?'on':''}">${m}</button>`).join('')}</div>`:'';
+  $('#app').innerHTML=`
+  <header class="bar"><button class="back" aria-label="${t.menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="bt"><b>${t.g[G.g][0]}</b><small>${t.lv} ${G.lv} · ${G.i+1}/${NQ[G.g]}</small></div>
+  <div class="pts"><b>${G.pts}</b><small>${G.streak>1?t.streak+' ×'+G.streak:t.pts}</small></div>${flagSel()}</header>
+  <div class="tbar"><i style="width:${G.ans?0:100}%"></i></div>
+  <div class="prompt"><span>${prompt}</span>${kn}</div>
+  <main class="stage">${score}<button class="play pl2" aria-label="${t.listen}">${spk()}</button></main>
+  ${modeSw}
+  <section class="opts n${q.opts?q.opts.length:q.types.length} ${G.g}">${opts}</section>
+  <section class="fb" hidden></section>`;
+  bindFlag();
+  $('.back').onclick=home;
+  document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{const v=G.g==='cad'||G.g==='caza'?G.q.voicings:[G.q.voicing];playSeq(v)});
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{G.mode=+b.dataset.m;st.mode=G.mode;save();renderQ()});
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.ans)return;
+    if(G.g==='caza'){G.selT=b.dataset.o;if(G.sel==null){renderQ();return}answer(G.selT)}else answer(b.dataset.o)});
+  document.querySelectorAll('.tap').forEach(r=>r.onclick=()=>{if(G.ans)return;G.sel=+r.dataset.ch;if(G.selT){answer(G.selT)}else renderQ()});
+  if(G.ans)showFb();
+}
+function spk(){return '<svg viewBox="0 0 24 24" class="spk"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>'}
+function answer(o){
+  if(G.ans)return;const q=G.q;let ok=false;
+  if(G.g==='cifra')ok=o===q.tok;
+  else if(G.g==='baixo')ok=o===q.correct;
+  else if(G.g==='cad')ok=o===q.type;
+  else ok=o===q.err.t&&q.err.at.includes(G.sel);
+  const r=Math.max(0,1-(Date.now()-G.t0)/G.lim);
+  G.ans={o,ok,timeout:o===null};
+  if(ok){G.ok++;G.streak++;G.pts+=100+Math.round(60*r)+(G.streak>2?20*(G.streak-2):0)}else G.streak=0;
+  clearInterval(timer);
+  renderQ();
+  if(G.g==='cifra'||G.g==='baixo')playSeq([q.voicing],1.1);
+  else if(G.g==='caza'){const a=q.err.at;playSeq(a.map(i=>q.voicings[i]),.9)}
+  else if(G.mode===1)playSeq(q.voicings);
+}
+function showFb(){
+  const t=T(),q=G.q,a=G.ans;let right='',detail='';
+  document.querySelectorAll('.opt').forEach(b=>{const o=b.dataset.o;
+    const corr=G.g==='cifra'?q.tok:G.g==='baixo'?q.correct:G.g==='cad'?q.type:q.err.t;
+    if(o===corr)b.classList.add('good');else if(o===a.o)b.classList.add('bad');b.disabled=true});
+  if(G.g==='cifra'){right=figHTML(q.tok);detail=q.chord.tones.map(noteName).join(' – ')}
+  else if(G.g==='baixo'){right=esc(q.correct);detail=figHTML(q.tok)}
+  else if(G.g==='cad'){right=t.cad[q.type];detail=q.prog.map(figHTML).join(' ')}
+  else{const e=q.err;const vz=e.v.map(i=>t.voz[i]).join(' / ');
+    right=t.err[e.t];detail=`${vz} · ${e.at.length>1?t.chs:t.ch} ${e.at.map(x=>x+1).join('–')}`}
+  const fb=$('.fb');fb.hidden=false;fb.className='fb '+(a.ok?'okf':'nof');
+  fb.innerHTML=`<div><b>${a.ok?t.ok:a.timeout?t.time:t.no}</b> ${a.ok?'':t.was+':'} <span class="r">${right}</span><small>${detail}</small></div><button class="nx">${t.next}</button>`;
+  $('.nx').onclick=()=>{G.i++;nextQ()};
+}
+function end(){
+  clearInterval(timer);const t=T();const n=NQ[G.g];
+  const b=st.best[G.g]||(st.best[G.g]={});const prev=b[G.lv];if(prev==null||G.pts>prev){b[G.lv]=G.pts;save()}
+  const stars=G.ok/n>=.9?3:G.ok/n>=.7?2:G.ok/n>=.4?1:0;
+  $('#app').innerHTML=`<header class="bar"><button class="back" aria-label="${t.menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bt"><b>${t.g[G.g][0]}</b><small>${t.lv} ${G.lv}</small></div></header>
+  <section class="endc"><div class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}</div>
+  <p class="big">${G.ok}/${n} <small>${t.hits}</small></p><p class="pp">${G.pts} ${t.pts}</p><p class="bst">${t.best}: ${b[G.lv]}</p>
+  <div class="eb"><button class="again">${t.again}</button>${G.lv<10&&G.ok/n>=.7?`<button class="up">${t.up}</button>`:''}<button class="mn">${t.menu}</button></div></section>`;
+  $('.back').onclick=home;$('.mn').onclick=home;$('.again').onclick=()=>start(G.g);
+  const u=$('.up');if(u)u.onclick=()=>{st.lv=G.lv+1;save();start(G.g)};
+}
+document.addEventListener('click',e=>{const m=$('.flagmenu');if(m&&!e.target.closest('.flags'))m.hidden=true});
+home();
+}
+
+</script>
+</body>
+</html>
