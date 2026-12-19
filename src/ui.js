@@ -1,7 +1,7 @@
 {
 // ===== Textos =====
 const TX={
-gl:{tz:{"th": "Teoría", "ths": "Os calcetíns explícanche a harmonía", "role": ["Fundamental", "Terceira", "Quinta"], "nx": "Seguinte", "end": "Rematar", "L": [["O acorde tríada", [[0, "Eu son a fundamental: a nota que lle dá nome ao acorde. Se eu son Do, o acorde é de Do."], [1, "Eu son a terceira, unha terceira por riba da fundamental. Eu decido se o acorde é maior ou menor."], [2, "E eu son a quinta. Apilados por terceiras, os tres formamos un acorde tríada."], [-1, "Se o baixo canta a fundamental, o acorde está en estado fundamental. Se canta a terceira, en primeira inversión; se canta a quinta, en segunda inversión."]]], ["Catro voces, tres notas", [[0, "Nun coral cantan catro voces: soprano, contralto, tenor e baixo. Pero un acorde tríada só ten tres notas…"], [1, "…así que unha de nós ten que dobrarse. En estado fundamental, o máis habitual é dobrar a fundamental."], [2, "O que nunca se dobra é a sensible: ten tanta présa por subir á tónica que, se vai dobrada, acaban as dúas en oitavas paralelas."], [-1, "E coidado coas distancias: entre soprano e contralto, e entre contralto e tenor, nunca máis dunha oitava."]]], ["Como se moven as voces", [[0, "Ao pasar dun acorde a outro, cada voz busca o camiño máis curto. Se hai unha nota común, o mellor é deixala quieta."], [1, "Se dúas voces están a distancia de quinta ou de oitava e van xuntas a outra quinta ou oitava, son quintas ou oitavas paralelas. Prohibidas!"], [2, "Tampouco valen por movemento contrario. E entre as voces extremas, ollo con chegar a unha quinta ou oitava por movemento directo cun salto na soprano."], [-1, "O movemento contrario e o oblicuo son os mellores amigos das voces."]]]]},set:'Axustes',done:'Feito',de:'do',s:{cif:'Cifrado dos acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Baixo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Maiúsculas',cal:'Segundo a calidade',barra:'Con barra',de:'Con «do»',I:'Como I',V:'Como V',alt:'Alteracións',mais:'Tradicional (+)'},sub:'Minixogos de harmonía',lv:'Nivel',play:'Xogar',best:'Mellor',next:'Seguinte',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'acertos',pts:'puntos',key:'Tonalidade',
+gl:{cm:['Acorde','Carreira'],tz:{"th": "Teoría", "ths": "Os calcetíns explícanche a harmonía", "role": ["Fundamental", "Terceira", "Quinta"], "nx": "Seguinte", "end": "Rematar", "L": [["O acorde tríada", [[0, "Eu son a fundamental: a nota que lle dá nome ao acorde. Se eu son Do, o acorde é de Do."], [1, "Eu son a terceira, unha terceira por riba da fundamental. Eu decido se o acorde é maior ou menor."], [2, "E eu son a quinta. Apilados por terceiras, os tres formamos un acorde tríada."], [-1, "Se o baixo canta a fundamental, o acorde está en estado fundamental. Se canta a terceira, en primeira inversión; se canta a quinta, en segunda inversión."]]], ["Catro voces, tres notas", [[0, "Nun coral cantan catro voces: soprano, contralto, tenor e baixo. Pero un acorde tríada só ten tres notas…"], [1, "…así que unha de nós ten que dobrarse. En estado fundamental, o máis habitual é dobrar a fundamental."], [2, "O que nunca se dobra é a sensible: ten tanta présa por subir á tónica que, se vai dobrada, acaban as dúas en oitavas paralelas."], [-1, "E coidado coas distancias: entre soprano e contralto, e entre contralto e tenor, nunca máis dunha oitava."]]], ["Como se moven as voces", [[0, "Ao pasar dun acorde a outro, cada voz busca o camiño máis curto. Se hai unha nota común, o mellor é deixala quieta."], [1, "Se dúas voces están a distancia de quinta ou de oitava e van xuntas a outra quinta ou oitava, son quintas ou oitavas paralelas. Prohibidas!"], [2, "Tampouco valen por movemento contrario. E entre as voces extremas, ollo con chegar a unha quinta ou oitava por movemento directo cun salto na soprano."], [-1, "O movemento contrario e o oblicuo son os mellores amigos das voces."]]]]},set:'Axustes',done:'Feito',de:'do',s:{cif:'Cifrado dos acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Baixo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Maiúsculas',cal:'Segundo a calidade',barra:'Con barra',de:'Con «do»',I:'Como I',V:'Como V',alt:'Alteracións',mais:'Tradicional (+)'},sub:'Minixogos de harmonía',lv:'Nivel',play:'Xogar',best:'Mellor',next:'Seguinte',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'acertos',pts:'puntos',key:'Tonalidade',
  g:{cifra:['Cifra!','Que acorde é? Escolle o cifrado.'],baixo:['Baixo cifrado','Le o baixo e o cifrado: que notas soan?'],cad:['Que cadencia é?','Mira, escoita e clasifica a cadencia.'],caza:['Cazaquintas','Atopa o erro: toca o acorde e di que é.']},
  q:{cifra:'Que acorde é?',baixo:'Que notas soan?',cad:'Que cadencia é?',caza:'Toca o acorde do erro e escolle o tipo'},
  ok:'Ben!',no:'Non…',was:'Era',time:'Tempo esgotado',
@@ -10,7 +10,7 @@ gl:{tz:{"th": "Teoría", "ths": "Os calcetíns explícanche a harmonía", "role"
  cad:{autentica:'Auténtica',perfecta:'Auténtica perfecta',imperfecta:'Auténtica imperfecta',plagal:'Plagal',rota:'Rota',semi:'Semicadencia'},
  mode:['Ver','Oír','Ambos'],listen:'Escoitar',streak:'racha',
  lvd:['','Do M · I, IV e V en estado fundamental','Ata 1 alteración · engádense II e VI','Ata 2 alteracións · primeira inversión','Tonalidades menores · VII6','Ata 3 alteracións · V7 e 6/4 cadencial','Inversións do V7','Ata 4 alteracións · III, II7 e VI6','Dominantes secundarias','Ata 5 alteracións · VII7 e máis secundarias','Todas as tonalidades · menos tempo']},
-es:{tz:{"th": "Teoría", "ths": "Los calcetines te explican la armonía", "role": ["Fundamental", "Tercera", "Quinta"], "nx": "Siguiente", "end": "Terminar", "L": [["El acorde tríada", [[0, "Yo soy la fundamental: la nota que da nombre al acorde. Si yo soy Do, el acorde es de Do."], [1, "Yo soy la tercera, una tercera por encima de la fundamental. Yo decido si el acorde es mayor o menor."], [2, "Y yo soy la quinta. Apilados por terceras, los tres formamos un acorde tríada."], [-1, "Si el bajo canta la fundamental, el acorde está en estado fundamental. Si canta la tercera, en primera inversión; si canta la quinta, en segunda inversión."]]], ["Cuatro voces, tres notas", [[0, "En un coral cantan cuatro voces: soprano, contralto, tenor y bajo. Pero un acorde tríada solo tiene tres notas…"], [1, "…así que una de nosotras tiene que duplicarse. En estado fundamental, lo más habitual es duplicar la fundamental."], [2, "Lo que nunca se duplica es la sensible: tiene tanta prisa por subir a la tónica que, si va duplicada, acaban las dos en octavas paralelas."], [-1, "Y cuidado con las distancias: entre soprano y contralto, y entre contralto y tenor, nunca más de una octava."]]], ["Cómo se mueven las voces", [[0, "Al pasar de un acorde a otro, cada voz busca el camino más corto. Si hay una nota común, lo mejor es dejarla quieta."], [1, "Si dos voces están a distancia de quinta u octava y van juntas a otra quinta u octava, son quintas u octavas paralelas. ¡Prohibidas!"], [2, "Tampoco valen por movimiento contrario. Y entre las voces extremas, ojo con llegar a una quinta u octava por movimiento directo con salto en la soprano."], [-1, "El movimiento contrario y el oblicuo son los mejores amigos de las voces."]]]]},set:'Ajustes',done:'Hecho',de:'del',s:{cif:'Cifrado de los acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Bajo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Mayúsculas',cal:'Según la calidad',barra:'Con barra',de:'Con «del»',I:'Como I',V:'Como V',alt:'Alteraciones',mais:'Tradicional (+)'},sub:'Minijuegos de armonía',lv:'Nivel',play:'Jugar',best:'Récord',next:'Siguiente',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'aciertos',pts:'puntos',key:'Tonalidad',
+es:{cm:['Acorde','Carrera'],tz:{"th": "Teoría", "ths": "Los calcetines te explican la armonía", "role": ["Fundamental", "Tercera", "Quinta"], "nx": "Siguiente", "end": "Terminar", "L": [["El acorde tríada", [[0, "Yo soy la fundamental: la nota que da nombre al acorde. Si yo soy Do, el acorde es de Do."], [1, "Yo soy la tercera, una tercera por encima de la fundamental. Yo decido si el acorde es mayor o menor."], [2, "Y yo soy la quinta. Apilados por terceras, los tres formamos un acorde tríada."], [-1, "Si el bajo canta la fundamental, el acorde está en estado fundamental. Si canta la tercera, en primera inversión; si canta la quinta, en segunda inversión."]]], ["Cuatro voces, tres notas", [[0, "En un coral cantan cuatro voces: soprano, contralto, tenor y bajo. Pero un acorde tríada solo tiene tres notas…"], [1, "…así que una de nosotras tiene que duplicarse. En estado fundamental, lo más habitual es duplicar la fundamental."], [2, "Lo que nunca se duplica es la sensible: tiene tanta prisa por subir a la tónica que, si va duplicada, acaban las dos en octavas paralelas."], [-1, "Y cuidado con las distancias: entre soprano y contralto, y entre contralto y tenor, nunca más de una octava."]]], ["Cómo se mueven las voces", [[0, "Al pasar de un acorde a otro, cada voz busca el camino más corto. Si hay una nota común, lo mejor es dejarla quieta."], [1, "Si dos voces están a distancia de quinta u octava y van juntas a otra quinta u octava, son quintas u octavas paralelas. ¡Prohibidas!"], [2, "Tampoco valen por movimiento contrario. Y entre las voces extremas, ojo con llegar a una quinta u octava por movimiento directo con salto en la soprano."], [-1, "El movimiento contrario y el oblicuo son los mejores amigos de las voces."]]]]},set:'Ajustes',done:'Hecho',de:'del',s:{cif:'Cifrado de los acordes',caso:'Grados',sec:'Dominantes secundarias',cad:'6/4 cadencial',fb:'Bajo cifrado'},o:{int:'Internacional',trad:'Tradicional',ame:'Americano',mai:'Mayúsculas',cal:'Según la calidad',barra:'Con barra',de:'Con «del»',I:'Como I',V:'Como V',alt:'Alteraciones',mais:'Tradicional (+)'},sub:'Minijuegos de armonía',lv:'Nivel',play:'Jugar',best:'Récord',next:'Siguiente',again:'Repetir',up:'Subir de nivel',menu:'Menú',hits:'aciertos',pts:'puntos',key:'Tonalidad',
  g:{cifra:['¡Cifra!','¿Qué acorde es? Elige el cifrado.'],baixo:['Bajo cifrado','Lee el bajo y el cifrado: ¿qué notas suenan?'],cad:['¿Qué cadencia es?','Mira, escucha y clasifica la cadencia.'],caza:['Cazaquintas','Encuentra el error: toca el acorde y di qué es.']},
  q:{cifra:'¿Qué acorde es?',baixo:'¿Qué notas suenan?',cad:'¿Qué cadencia es?',caza:'Toca el acorde del error y elige el tipo'},
  ok:'¡Bien!',no:'No…',was:'Era',time:'Tiempo agotado',
@@ -19,7 +19,7 @@ es:{tz:{"th": "Teoría", "ths": "Los calcetines te explican la armonía", "role"
  cad:{autentica:'Auténtica',perfecta:'Auténtica perfecta',imperfecta:'Auténtica imperfecta',plagal:'Plagal',rota:'Rota',semi:'Semicadencia'},
  mode:['Ver','Oír','Ambos'],listen:'Escuchar',streak:'racha',
  lvd:['','Do M · I, IV y V en estado fundamental','Hasta 1 alteración · se añaden II y VI','Hasta 2 alteraciones · primera inversión','Tonalidades menores · VII6','Hasta 3 alteraciones · V7 y 6/4 cadencial','Inversiones del V7','Hasta 4 alteraciones · III, II7 y VI6','Dominantes secundarias','Hasta 5 alteraciones · VII7 y más secundarias','Todas las tonalidades · menos tiempo']},
-ca:{tz:{"th": "Teoria", "ths": "Els mitjons t'expliquen l'harmonia", "role": ["Fonamental", "Tercera", "Quinta"], "nx": "Següent", "end": "Acabar", "L": [["L'acord tríada", [[0, "Jo sóc la fonamental: la nota que dona nom a l'acord. Si jo sóc Do, l'acord és de Do."], [1, "Jo sóc la tercera, una tercera per sobre de la fonamental. Jo decideixo si l'acord és major o menor."], [2, "I jo sóc la quinta. Apilats per terceres, tots tres formem un acord tríada."], [-1, "Si el baix canta la fonamental, l'acord està en estat fonamental. Si canta la tercera, en primera inversió; si canta la quinta, en segona inversió."]]], ["Quatre veus, tres notes", [[0, "En un coral canten quatre veus: soprano, contralt, tenor i baix. Però un acord tríada només té tres notes…"], [1, "…així que una de nosaltres s'ha de doblar. En estat fonamental, el més habitual és doblar la fonamental."], [2, "El que no es dobla mai és la sensible: té tanta pressa per pujar a la tònica que, si va doblada, acaben totes dues en octaves paral·leles."], [-1, "I compte amb les distàncies: entre soprano i contralt, i entre contralt i tenor, mai més d’una octava."]]], ["Com es mouen les veus", [[0, "En passar d'un acord a un altre, cada veu busca el camí més curt. Si hi ha una nota comuna, el millor és deixar-la quieta."], [1, "Si dues veus són a distància de quinta o d'octava i van juntes a una altra quinta o octava, són quintes o octaves paral·leles. Prohibides!"], [2, "Tampoc no valen per moviment contrari. I entre les veus extremes, compte amb arribar a una quinta o octava per moviment directe amb salt a la soprano."], [-1, "El moviment contrari i l'oblic són els millors amics de les veus."]]]]},set:'Configuració',done:'Fet',de:'del',s:{cif:'Xifrat dels acords',caso:'Graus',sec:'Dominants secundàries',cad:'6/4 cadencial',fb:'Baix xifrat'},o:{int:'Internacional',trad:'Tradicional',ame:'Americà',mai:'Majúscules',cal:'Segons la qualitat',barra:'Amb barra',de:'Amb «del»',I:'Com a I',V:'Com a V',alt:'Alteracions',mais:'Tradicional (+)'},sub:"Minijocs d'harmonia",lv:'Nivell',play:'Jugar',best:'Rècord',next:'Següent',again:'Repetir',up:'Pujar de nivell',menu:'Menú',hits:'encerts',pts:'punts',key:'Tonalitat',
+ca:{cm:['Acord','Cursa'],tz:{"th": "Teoria", "ths": "Els mitjons t'expliquen l'harmonia", "role": ["Fonamental", "Tercera", "Quinta"], "nx": "Següent", "end": "Acabar", "L": [["L'acord tríada", [[0, "Jo sóc la fonamental: la nota que dona nom a l'acord. Si jo sóc Do, l'acord és de Do."], [1, "Jo sóc la tercera, una tercera per sobre de la fonamental. Jo decideixo si l'acord és major o menor."], [2, "I jo sóc la quinta. Apilats per terceres, tots tres formem un acord tríada."], [-1, "Si el baix canta la fonamental, l'acord està en estat fonamental. Si canta la tercera, en primera inversió; si canta la quinta, en segona inversió."]]], ["Quatre veus, tres notes", [[0, "En un coral canten quatre veus: soprano, contralt, tenor i baix. Però un acord tríada només té tres notes…"], [1, "…així que una de nosaltres s'ha de doblar. En estat fonamental, el més habitual és doblar la fonamental."], [2, "El que no es dobla mai és la sensible: té tanta pressa per pujar a la tònica que, si va doblada, acaben totes dues en octaves paral·leles."], [-1, "I compte amb les distàncies: entre soprano i contralt, i entre contralt i tenor, mai més d’una octava."]]], ["Com es mouen les veus", [[0, "En passar d'un acord a un altre, cada veu busca el camí més curt. Si hi ha una nota comuna, el millor és deixar-la quieta."], [1, "Si dues veus són a distància de quinta o d'octava i van juntes a una altra quinta o octava, són quintes o octaves paral·leles. Prohibides!"], [2, "Tampoc no valen per moviment contrari. I entre les veus extremes, compte amb arribar a una quinta o octava per moviment directe amb salt a la soprano."], [-1, "El moviment contrari i l'oblic són els millors amics de les veus."]]]]},set:'Configuració',done:'Fet',de:'del',s:{cif:'Xifrat dels acords',caso:'Graus',sec:'Dominants secundàries',cad:'6/4 cadencial',fb:'Baix xifrat'},o:{int:'Internacional',trad:'Tradicional',ame:'Americà',mai:'Majúscules',cal:'Segons la qualitat',barra:'Amb barra',de:'Amb «del»',I:'Com a I',V:'Com a V',alt:'Alteracions',mais:'Tradicional (+)'},sub:"Minijocs d'harmonia",lv:'Nivell',play:'Jugar',best:'Rècord',next:'Següent',again:'Repetir',up:'Pujar de nivell',menu:'Menú',hits:'encerts',pts:'punts',key:'Tonalitat',
  g:{cifra:['Xifra!','Quin acord és? Tria el xifrat.'],baixo:['Baix xifrat','Llegeix el baix i el xifrat: quines notes sonen?'],cad:['Quina cadència és?','Mira, escolta i classifica la cadència.'],caza:['Caçaquintes',"Troba l'error: toca l'acord i digues què és."]},
  q:{cifra:'Quin acord és?',baixo:'Quines notes sonen?',cad:'Quina cadència és?',caza:"Toca l'acord de l'error i tria el tipus"},
  ok:'Molt bé!',no:'No…',was:'Era',time:'Temps esgotat',
@@ -28,7 +28,7 @@ ca:{tz:{"th": "Teoria", "ths": "Els mitjons t'expliquen l'harmonia", "role": ["F
  cad:{autentica:'Autèntica',perfecta:'Autèntica perfecta',imperfecta:'Autèntica imperfecta',plagal:'Plagal',rota:'Trencada',semi:'Semicadència'},
  mode:['Veure','Sentir','Tots dos'],listen:'Escoltar',streak:'ratxa',
  lvd:['','Do M · I, IV i V en estat fonamental','Fins a 1 alteració · s\'hi afegeixen II i VI','Fins a 2 alteracions · primera inversió','Tonalitats menors · VII6','Fins a 3 alteracions · V7 i 6/4 cadencial','Inversions del V7','Fins a 4 alteracions · III, II7 i VI6','Dominants secundàries','Fins a 5 alteracions · VII7 i més secundàries','Totes les tonalitats · menys temps']},
-eu:{tz:{"th": "Teoria", "ths": "Galtzerdiek harmonia azaltzen dizute", "role": ["Oinarria", "Hirugarrena", "Bostgarrena"], "nx": "Hurrengoa", "end": "Amaitu", "L": [["Hirukote akordea", [[0, "Ni oinarria naiz: akordeari izena ematen dion nota. Ni Do banaiz, akordea Do-rena da."], [1, "Ni hirugarrena naiz, oinarriaren gainetik hirugarren bat. Nik erabakitzen dut akordea maiorra ala minorra den."], [2, "Eta ni bostgarrena naiz. Hirugarrenka pilatuta, hirurok hirukote akorde bat osatzen dugu."], [-1, "Baxuak oinarria abesten badu, akordea oinarrizko egoeran dago. Hirugarrena abesten badu, lehen alderanzketan; bostgarrena abesten badu, bigarren alderanzketan."]]], ["Lau ahots, hiru nota", [[0, "Koral batean lau ahotsek abesten dute: sopranoak, altuak, tenorrak eta baxuak. Baina hirukote akorde batek hiru nota baino ez ditu…"], [1, "…beraz, gutako batek bikoiztu behar du. Oinarrizko egoeran, ohikoena oinarria bikoiztea da."], [2, "Inoiz bikoizten ez dena sentikorra da: tonikara igotzeko presa handia du, eta bikoiztuta badago, biak zortzidun paraleloetan amaitzen dira."], [-1, "Eta kontuz tarteekin: sopranoaren eta altuaren artean, eta altuaren eta tenorraren artean, inoiz ez zortzidun bat baino gehiago."]]], ["Nola mugitzen diren ahotsak", [[0, "Akorde batetik bestera igarotzean, ahots bakoitzak biderik laburrena bilatzen du. Nota komun bat badago, onena geldirik uztea da."], [1, "Bi ahots bostgarren edo zortzidun tartean badaude eta elkarrekin beste bostgarren edo zortzidun batera badoaz, bostun edo zortzidun paraleloak dira. Debekatuta!"], [2, "Mugimendu kontrakoan ere ez dira onartzen. Eta muturreko ahotsen artean, kontuz bostgarren edo zortzidun batera mugimendu zuzenean iristearekin sopranoak jauzi egiten badu."], [-1, "Mugimendu kontrakoa eta zeiharra dira ahotsen lagunik onenak."]]]]},set:'Ezarpenak',done:'Eginda',de:'-ren',s:{cif:'Akordeen zifratua',caso:'Graduak',sec:'Bigarren mailako dominanteak',cad:'6/4 kadentziala',fb:'Baxu zenbakiduna'},o:{int:'Nazioartekoa',trad:'Tradizionala',ame:'Amerikarra',mai:'Maiuskulak',cal:'Kalitatearen arabera',barra:'Barrarekin',de:'«-ren» erabiliz',I:'I gisa',V:'V gisa',alt:'Alterazioak',mais:'Tradizionala (+)'},sub:'Harmonia minijokoak',lv:'Maila',play:'Jolastu',best:'Errekorra',next:'Hurrengoa',again:'Errepikatu',up:'Maila igo',menu:'Menua',hits:'asmatuta',pts:'puntu',key:'Tonalitatea',
+eu:{cm:['Akordea','Lasterketa'],tz:{"th": "Teoria", "ths": "Galtzerdiek harmonia azaltzen dizute", "role": ["Oinarria", "Hirugarrena", "Bostgarrena"], "nx": "Hurrengoa", "end": "Amaitu", "L": [["Hirukote akordea", [[0, "Ni oinarria naiz: akordeari izena ematen dion nota. Ni Do banaiz, akordea Do-rena da."], [1, "Ni hirugarrena naiz, oinarriaren gainetik hirugarren bat. Nik erabakitzen dut akordea maiorra ala minorra den."], [2, "Eta ni bostgarrena naiz. Hirugarrenka pilatuta, hirurok hirukote akorde bat osatzen dugu."], [-1, "Baxuak oinarria abesten badu, akordea oinarrizko egoeran dago. Hirugarrena abesten badu, lehen alderanzketan; bostgarrena abesten badu, bigarren alderanzketan."]]], ["Lau ahots, hiru nota", [[0, "Koral batean lau ahotsek abesten dute: sopranoak, altuak, tenorrak eta baxuak. Baina hirukote akorde batek hiru nota baino ez ditu…"], [1, "…beraz, gutako batek bikoiztu behar du. Oinarrizko egoeran, ohikoena oinarria bikoiztea da."], [2, "Inoiz bikoizten ez dena sentikorra da: tonikara igotzeko presa handia du, eta bikoiztuta badago, biak zortzidun paraleloetan amaitzen dira."], [-1, "Eta kontuz tarteekin: sopranoaren eta altuaren artean, eta altuaren eta tenorraren artean, inoiz ez zortzidun bat baino gehiago."]]], ["Nola mugitzen diren ahotsak", [[0, "Akorde batetik bestera igarotzean, ahots bakoitzak biderik laburrena bilatzen du. Nota komun bat badago, onena geldirik uztea da."], [1, "Bi ahots bostgarren edo zortzidun tartean badaude eta elkarrekin beste bostgarren edo zortzidun batera badoaz, bostun edo zortzidun paraleloak dira. Debekatuta!"], [2, "Mugimendu kontrakoan ere ez dira onartzen. Eta muturreko ahotsen artean, kontuz bostgarren edo zortzidun batera mugimendu zuzenean iristearekin sopranoak jauzi egiten badu."], [-1, "Mugimendu kontrakoa eta zeiharra dira ahotsen lagunik onenak."]]]]},set:'Ezarpenak',done:'Eginda',de:'-ren',s:{cif:'Akordeen zifratua',caso:'Graduak',sec:'Bigarren mailako dominanteak',cad:'6/4 kadentziala',fb:'Baxu zenbakiduna'},o:{int:'Nazioartekoa',trad:'Tradizionala',ame:'Amerikarra',mai:'Maiuskulak',cal:'Kalitatearen arabera',barra:'Barrarekin',de:'«-ren» erabiliz',I:'I gisa',V:'V gisa',alt:'Alterazioak',mais:'Tradizionala (+)'},sub:'Harmonia minijokoak',lv:'Maila',play:'Jolastu',best:'Errekorra',next:'Hurrengoa',again:'Errepikatu',up:'Maila igo',menu:'Menua',hits:'asmatuta',pts:'puntu',key:'Tonalitatea',
  g:{cifra:['Zifratu!','Zein akorde da? Aukeratu zifratua.'],baixo:['Baxu zenbakiduna','Irakurri baxua eta zifratua: zein nota entzuten dira?'],cad:['Zein kadentzia da?','Begiratu, entzun eta sailkatu kadentzia.'],caza:['Bostun-ehiza','Aurkitu akatsa: ukitu akordea eta esan zer den.']},
  q:{cifra:'Zein akorde da?',baixo:'Zein nota entzuten dira?',cad:'Zein kadentzia da?',caza:'Ukitu akatsaren akordea eta aukeratu mota'},
  ok:'Ondo!',no:'Ez…',was:'Hau zen',time:'Denbora agortuta',
@@ -48,7 +48,7 @@ const CFG_DEF={cif:'int',caso:'mai',sec:'barra',cad:'I',fb:'alt'};
 let st={lang:'gl',lv:1,best:{},cfg:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('harmonizate.v1')||'{}'))}catch(e){}
 st.cfg={...CFG_DEF,...(st.cfg||{})};
-const save=()=>{try{localStorage.setItem('harmonizate.v1',JSON.stringify({lang:st.lang,lv:st.lv,best:st.best,mode:st.mode,cfg:st.cfg}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('harmonizate.v1',JSON.stringify({lang:st.lang,lv:st.lv,best:st.best,mode:st.mode,cfg:st.cfg,cmode:st.cmode}))}catch(e){}};
 const T=()=>TX[st.lang];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -167,14 +167,14 @@ function drawScore(o){
 
 // ===== Calcetíns =====
 const INK='#3b2a20';
-const SOCKS=[{f:'#3f6f96',sh:'#2a4f6e',rb:'#2d5677'},{f:'#f4e6c8',sh:'#d9c39a',rb:'#d6bf94'},{f:'#d9503f',sh:'#a83426',rb:'#b23a2b'}];
+const SOCKS=[{f:'#3f6f96',sh:'#2a4f6e',rb:'#2d5677'},{f:'#f4e6c8',sh:'#d9c39a',rb:'#d6bf94'},{f:'#d9503f',sh:'#a83426',rb:'#b23a2b'},{f:'#8a68c2',sh:'#5e4392',rb:'#6a4ea0'}];
 function sockSVG(c,len){
   const hd=`M0 ${len} L0 42 C0 12 26 -6 62 -6 C94 -6 116 6 130 22 C143 36 142 56 127 61 C112 64 86 63 70 63 C63 63 60 68 60 78 L60 ${len} Z`;
   let g=`<path d="${hd}" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linejoin="round"/><path d="${hd}" fill="${c.f}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
   g+=`<path d="M4 44 C6 20 28 6 52 4 C34 14 24 30 22 52 Z" fill="${c.sh}" opacity=".55"/>`;
   for(const x of [12,24,36,48])g+=`<path d="M${x} 82V${len-4}" stroke="${c.rb}" stroke-width="2.2" stroke-linecap="round"/>`;
-  g+=`<g class="mouth"><path d="M70 49Q100 46 127 46Q125 59 100 60Q80 60 70 49Z" fill="${INK}"/><path d="M88 57Q101 51 115 56Q104 61 88 57Z" fill="#e2574c"/></g>`;
-  g+=`<path d="M72 50Q100 47 126 47" stroke="${INK}" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>`;
+  g+=`<g class="mouth"><path d="M72 49Q99 53 126 46Q123 61 100 62Q81 62 72 49Z" fill="${INK}"/><path d="M88 58Q101 54 114 57Q103 62 88 58Z" fill="#e2574c"/></g>`;
+  g+=`<path d="M72 49Q99 53 126 46" stroke="${INK}" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>`;
   for(const [x,y] of [[76,-3],[101,0]])g+=`<circle cx="${x}" cy="${y}" r="12.5" fill="#ead3a6" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="#c9a46c" stroke-width="1.6"/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
   return g;
 }
@@ -189,20 +189,20 @@ function theory(){
 function lesson(li,keep){
   const t=T().tz,L=t.L[li];LS={li,s:keep||0};
   // de abaixo arriba: baixo (azul) diante, logo o do medio detrás, logo o de arriba
-  const P=[[60,250],[62,160],[60,70]];
+  const n=li===0?3:4,P=n===3?[[60,250],[62,160],[60,70]]:[[60,300],[62,226],[60,152],[62,78]],sc=n===3?.95:.82,roles=n===3?t.role:T().voz;
   $('#app').innerHTML=`<section class="intro">
    <div class="itop"><button class="back dk" aria-label="${T().menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b class="lt">${esc(L[0])}</b>${flagSel()}</div>
    <div class="bub"><p></p><button class="inx"></button></div>
    <svg class="istage" viewBox="0 0 360 430" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <circle cx="160" cy="250" r="150" fill="#f2c14e"/>
-    ${[2,1,0].map(i=>{const [x,y]=P[i];return `<g transform="translate(${x},${y}) scale(.95)"><g class="sk sk${i}" data-i="${i}" style="transition-delay:${.15+i*.35}s"><g class="bob">${sockSVG(SOCKS[i],520)}</g><g class="rtag"><rect x="150" y="6" rx="10" width="${t.role[i].length*9+22}" height="28" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="161" y="26" class="rtx">${esc(t.role[i])}</text></g></g></g>`}).join('')}
+    ${[...Array(n).keys()].reverse().map(i=>{const [x,y]=P[i];return `<g transform="translate(${x},${y}) scale(${sc})"><g class="sk sk${i}" data-i="${i}" style="transition-delay:${.15+i*.35}s"><g class="bob">${sockSVG(SOCKS[i],520)}</g><g class="rtag"><rect x="150" y="6" rx="10" width="${roles[i].length*9+22}" height="28" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="161" y="26" class="rtx">${esc(roles[i])}</text></g></g></g>`}).join('')}
    </svg></section>`;
   bindFlag();
   $('.back').onclick=theory;
   $('.inx').onclick=()=>{LS.s++;if(LS.s>=L[1].length)theory();else step()};
   if(keep)document.querySelectorAll('.sk').forEach(s=>s.classList.add('in'));
   else requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.sk').forEach(s=>s.classList.add('in'))));
-  $('.intro').classList.toggle('roles',li===0);
+  $('.intro').classList.add('roles');
   step();
 }
 function step(){
@@ -263,14 +263,18 @@ function flagSel(){return `<div class="flags"><button class="flagcur" aria-label
 function bindFlag(){const m=$('.flagmenu');$('.flagcur').onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};
   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();G?renderQ():$('.sets')?settings():$('.intro')?lesson(LS.li,LS.s):$('.lessons')?theory():home()})}
 
-function start(g){G={g,lv:st.lv,i:0,ok:0,pts:0,streak:0,mode:st.mode||2};nextQ()}
+function start(g){G={g,lv:st.lv,i:0,ok:0,pts:0,streak:0,mode:st.mode||2,race:null};
+  if(g==='cifra'&&st.cmode===1){for(let i=0;i<4&&!G.race;i++)G.race=genRace(G.lv)}
+  nextQ()}
+const nq=()=>G.race?G.race.items.length:NQ[G.g];
+const bk=()=>G.race?'cifraR':G.g;
 function gen(){
   const f={cifra:genCifra,baixo:genBaixo,cad:genCadencia,caza:genCazaquintas}[G.g];
   let q=null;for(let i=0;i<5&&!q;i++)q=f(G.lv);return q;
 }
 function nextQ(){
-  if(G.i>=NQ[G.g])return end();
-  G.q=gen();G.ans=null;G.sel=null;G.selT=null;G.t0=Date.now();G.lim=tlim(G.g,G.lv)*1000;
+  if(G.i>=nq())return end();
+  G.q=G.race?G.race.items[G.i]:gen();G.ans=null;G.sel=null;G.selT=null;G.t0=Date.now();G.lim=tlim(G.g,G.lv)*1000;
   renderQ();
   if(G.g==='cad'&&G.mode>0)setTimeout(()=>G&&G.q&&!G.ans&&playSeq(G.q.voicings),250);
   clearInterval(timer);timer=setInterval(tick,100);
@@ -281,7 +285,11 @@ function renderQ(){
   document.documentElement.lang=st.lang;
   let score='',opts='',prompt=t.q[G.g];
   const kn=`<span class="kn">${t.key}: <b>${esc(keyName(q.key))}</b></span>`;
-  if(G.g==='cifra'){
+  if(G.race){
+    const R=G.race,s=Math.max(0,G.i-1),e2=Math.min(R.items.length,s+4);
+    score=drawScore({key:q.key,vs:R.vs.slice(s,e2),slot:62,sel:G.i-s});
+    opts=q.opts.map(o=>`<button class="opt" data-o="${o}">${figHTML(o)}</button>`).join('');
+  }else if(G.g==='cifra'){
     score=drawScore({key:q.key,vs:[q.voicing],slot:70});
     opts=q.opts.map(o=>`<button class="opt" data-o="${o}">${figHTML(o)}</button>`).join('');
   }else if(G.g==='baixo'){
@@ -295,13 +303,16 @@ function renderQ(){
     score=drawScore({key:q.key,vs:q.voicings,slot:58,tap:!G.ans,sel:G.sel,hl:G.ans?{at:q.err.at,v:q.err.v}:null});
     opts=q.types.map(o=>`<button class="opt xs${G.selT===o?' on':''}" data-o="${o}">${t.err[o]}</button>`).join('');
   }
+  const trail=G.race?`<div class="trail">${(G.res||[]).slice(-7).map(([tk,ok])=>`<span class="${ok?'tok':'tno'}">${figHTML(tk)}</span>`).join('')}<span class="tq">?</span></div>`:'';
+  const cSw=G.g==='cifra'?`<div class="seg cseg">${t.cm.map((m,i)=>`<button data-c="${i}" class="${(st.cmode||0)===i?'on':''}">${m}</button>`).join('')}</div>`:'';
   const modeSw=G.g==='cad'?`<div class="seg">${t.mode.map((m,i)=>`<button data-m="${i}" class="${G.mode===i?'on':''}">${m}</button>`).join('')}</div>`:'';
   $('#app').innerHTML=`
   <header class="bar"><button class="back" aria-label="${t.menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="bt"><b>${t.g[G.g][0]}</b><small>${t.lv} ${G.lv} · ${G.i+1}/${NQ[G.g]}</small></div>
+  <div class="bt"><b>${t.g[G.g][0]}</b><small>${t.lv} ${G.lv} · ${G.i+1}/${nq()}</small></div>
   <div class="pts"><b>${G.pts}</b><small>${G.streak>1?t.streak+' ×'+G.streak:t.pts}</small></div>${flagSel()}</header>
   <div class="tbar"><i style="width:${G.ans?0:100}%"></i></div>
   <div class="prompt"><span>${prompt}</span>${kn}</div>
+  ${cSw}${trail}
   <main class="stage">${score}<button class="play pl2" aria-label="${t.listen}">${spk()}</button></main>
   ${modeSw}
   <section class="opts n${q.opts?q.opts.length:q.types.length} ${G.g}">${opts}</section>
@@ -309,11 +320,15 @@ function renderQ(){
   bindFlag();
   $('.back').onclick=home;
   document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{const v=G.g==='cad'||G.g==='caza'?G.q.voicings:[G.q.voicing];playSeq(v)});
-  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{G.mode=+b.dataset.m;st.mode=G.mode;save();renderQ()});
+  document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{G.mode=+b.dataset.m;st.mode=G.mode;save();renderQ()});
+  document.querySelectorAll('.cseg button').forEach(b=>b.onclick=()=>{st.cmode=+b.dataset.c;save();start('cifra')});
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.ans)return;
     if(G.g==='caza'){G.selT=b.dataset.o;if(G.sel==null){renderQ();return}answer(G.selT)}else answer(b.dataset.o)});
   document.querySelectorAll('.tap').forEach(r=>r.onclick=()=>{if(G.ans)return;G.sel=+r.dataset.ch;if(G.selT){answer(G.selT)}else renderQ()});
-  if(G.ans)showFb();
+  if(G.ans){if(G.race)raceFb();else showFb()}
+}
+function raceFb(){
+  document.querySelectorAll('.opt').forEach(b=>{const o=b.dataset.o;if(o===G.q.tok)b.classList.add('good');else if(o===G.ans.o)b.classList.add('bad');b.disabled=true});
 }
 function spk(){return '<svg viewBox="0 0 24 24" class="spk"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>'}
 function answer(o){
@@ -326,6 +341,7 @@ function answer(o){
   G.ans={o,ok,timeout:o===null};
   if(ok){G.ok++;G.streak++;G.pts+=100+Math.round(60*r)+(G.streak>2?20*(G.streak-2):0)}else G.streak=0;
   clearInterval(timer);
+  if(G.race){(G.res=G.res||[]).push([q.tok,ok]);renderQ();playSeq([q.voicing],.7);setTimeout(()=>{if(G&&G.race&&G.q===q){G.i++;nextQ()}},ok?650:1600);return}
   renderQ();
   if(G.g==='cifra'||G.g==='baixo')playSeq([q.voicing],1.1);
   else if(G.g==='caza'){const a=q.err.at;playSeq(a.map(i=>q.voicings[i]),.9)}
@@ -346,8 +362,8 @@ function showFb(){
   $('.nx').onclick=()=>{G.i++;nextQ()};
 }
 function end(){
-  clearInterval(timer);const t=T();const n=NQ[G.g];
-  const b=st.best[G.g]||(st.best[G.g]={});const prev=b[G.lv];if(prev==null||G.pts>prev){b[G.lv]=G.pts;save()}
+  clearInterval(timer);const t=T();const n=nq();
+  const b=st.best[bk()]||(st.best[bk()]={});const prev=b[G.lv];if(prev==null||G.pts>prev){b[G.lv]=G.pts;save()}
   const stars=G.ok/n>=.9?3:G.ok/n>=.7?2:G.ok/n>=.4?1:0;
   $('#app').innerHTML=`<header class="bar"><button class="back" aria-label="${t.menu}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bt"><b>${t.g[G.g][0]}</b><small>${t.lv} ${G.lv}</small></div></header>
   <section class="endc"><div class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}</div>

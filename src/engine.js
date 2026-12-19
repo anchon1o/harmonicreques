@@ -374,18 +374,34 @@ function genCadencia(lv){
   }
   return null;
 }
+function cifraOpts(key,tok,lv){
+  const voc=vocab(lv,key.minor);const c=buildChord(key,tok);
+  const fam=voc.concat(['I','I6','II','II6','IV','IV6','V','V6','VI','III','V7','V65','V43','V2','I64','VII6']).filter(t=>!(key.minor&&['II','II7'].includes(t)));
+  const same=fam.filter(t=>t!==tok&&parseTok(t).deg===c.deg&&!parseTok(t).sec===!c.sec);
+  const sig=t=>{const x=buildChord(key,t);return x.tones.map(y=>y.pc).sort().join()+'|'+x.tones[x.inv].pc};
+  const mine=sig(tok);const opts=[tok];
+  for(const t of shuffle(same).concat(shuffle(fam))){if(opts.length>=4)break;if(opts.includes(t))continue;if(sig(t)===mine)continue;opts.push(t)}
+  return opts.length<4?null:shuffle(opts);
+}
 function genCifra(lv){
   for(let tries=0;tries<40;tries++){
     const key=randKey(lv);const voc=vocab(lv,key.minor);
     const tok=rnd(voc);const c=buildChord(key,tok);const v=pickVoicing(c);if(!v)continue;
-    // distractores
-    const fam=voc.concat(['I','I6','II','II6','IV','IV6','V','V6','VI','III','V7','V65','V43','V2','I64','VII6']).filter(t=>!(key.minor&&['II','II7'].includes(t)));
-    const same=fam.filter(t=>t!==tok&&parseTok(t).deg===c.deg&&!parseTok(t).sec===!c.sec);
-    const sig=t=>{const x=buildChord(key,t);return x.tones.map(y=>y.pc).sort().join()+'|'+x.tones[x.inv].pc};
-    const mine=sig(tok);const opts=[tok];
-    for(const t of shuffle(same).concat(shuffle(fam))){if(opts.length>=4)break;if(opts.includes(t))continue;if(sig(t)===mine)continue;opts.push(t)}
-    if(opts.length<4)continue;
-    return {key,tok,chord:c,voicing:v,opts:shuffle(opts)};
+    const opts=cifraOpts(key,tok,lv);if(!opts)continue;
+    return {key,tok,chord:c,voicing:v,opts};
+  }
+  return null;
+}
+// Carreira: unha progresión longa para cifrar acorde a acorde
+function genRace(lv,len=12){
+  for(let tries=0;tries<60;tries++){
+    const key=randKey(lv);
+    let p=randProg(lv,key,len);if(!p)continue;
+    if(p[len-1]!=='I'){const q=randProg(lv,key,len,'I');if(q)p=q}
+    const ch=p.map(t=>buildChord(key,t));const v=voiceProg(ch);if(!v)continue;
+    const items=p.map((t,i)=>({key,tok:t,chord:ch[i],voicing:v[i],opts:cifraOpts(key,t,lv)}));
+    if(items.some(x=>!x.opts))continue;
+    return {key,items,vs:v};
   }
   return null;
 }
@@ -418,4 +434,4 @@ function genBaixo(lv){
   }
   return null;
 }
-if(typeof module!=='undefined')Object.assign(module.exports,{genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});
+if(typeof module!=='undefined')Object.assign(module.exports,{genRace,genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});

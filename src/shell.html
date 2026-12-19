@@ -134,6 +134,11 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:4px 0 8px}
 .lcard{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px;text-align:left;min-height:60px}
 .lcard b{font:700 18px/1.2 Lexend,Figtree,sans-serif}
 .ln{flex:none;width:34px;height:34px;border-radius:50%;background:#f2c14e;color:#3b2a20;display:grid;place-items:center;font-weight:800}
+.trail{display:flex;gap:6px;align-items:center;overflow:hidden;padding:2px 2px 8px;font-size:20px;min-height:38px}
+.trail span{flex:none;background:var(--card);color:var(--ink);border-radius:10px;padding:2px 8px}
+.trail .tok{box-shadow:inset 0 -4px 0 var(--ok)}.trail .tno{box-shadow:inset 0 -4px 0 var(--acc);opacity:.85}
+.trail .tq{background:#ffd23f;color:#0d1b2a;font-weight:800}
+.cseg{margin:0 0 8px}
 .thb{display:flex;align-items:center;gap:12px;background:#fbf0dc;color:#3b2a20;border-radius:16px;padding:6px 14px 6px 6px;margin-bottom:10px;text-align:left}
 .thb svg{width:48px;height:48px;flex:none;border-radius:12px;background:#fbf0dc}
 .thb span{display:flex;flex-direction:column;line-height:1.2}.thb b{font:800 18px Lexend,Figtree,sans-serif}.thb small{font-size:13px;opacity:.85}
@@ -151,9 +156,9 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:4px 0 8px}
 .bob{transform-box:fill-box;transform-origin:30% 100%}
 .sk.talk .bob{animation:bob .9s ease-in-out infinite}
 @keyframes bob{50%{transform:rotate(-2.5deg) translateY(-6px)}}
-.mouth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.12)}
+.mouth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
 .sk.talk .mouth{animation:talk .32s ease-in-out infinite alternate}
-@keyframes talk{to{transform:scaleY(1)}}
+@keyframes talk{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (max-height:700px){.gcard small{display:none}}
 @media (max-height:620px){.top h1{font-size:clamp(20px,6.2vw,27px)}.top{padding-top:8px}.opt{min-height:46px;font-size:19px}.opt.xs{min-height:38px;font-size:13px}.prompt{padding:4px 2px}}
 </style>
