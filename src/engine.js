@@ -123,6 +123,14 @@ function pairErrs(v1,v2,c1,c2){
   if(c1.primaryLT&&!c2.sec&&!c2.cad&&(c2.deg===1||c2.deg===6)){
     for(const i of [0,3]){if(pcOf(v1.n[i])===c1.lt&&!(v2.m[i]-v1.m[i]===1))e.push({t:'sensibleNoResolta',v:[i]})}
   }
+  // superposición
+  for(let i=0;i<3;i++){if(v2.m[i]>v1.m[i+1]||v2.m[i+1]<v1.m[i])e.push({t:'superposicion',v:[i,i+1]})}
+  // salto aumentado (2ª ou 4ª aumentada)
+  for(let i=0;i<4;i++){const st=Math.abs(v2.d[i]-v1.d[i]),as=Math.abs(v2.m[i]-v1.m[i]);
+    if((st===1&&as===3)||(st===3&&as===6))e.push({t:'saltoAumentado',v:[i]})}
+  // falsa relación
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(i===j)continue;const a=v1.n[i],b=v2.n[j];
+    if(a.L===b.L&&a.a!==b.a&&!v1.n.some((x,k)=>x.L===a.L&&v2.n[k].L===a.L&&v2.n[k].a!==x.a)){if(!e.some(x=>x.t==='falsaRelacion'))e.push({t:'falsaRelacion',v:[i,j].sort()})}}
   // sétima
   if(c1.sev){
     for(let i=0;i<4;i++)if(pcOf(v1.n[i])===c1.sevPc){
@@ -293,9 +301,9 @@ function keyName(k,lang){
 if(typeof module!=='undefined')module.exports={tradFigs,intlFigs,chordQual,makeKey,buildChord,allVoicings,voiceProg,pairErrs,singleErrs,randProg,randKey,vocab,figuredBass,noteName,keyName,parseTok,LEVELS,pcOf,midiOf,genPair,nexts,rnd,shuffle};
 
 // ===== Xeradores dos xogos =====
-function leapOk(v1,v2){
+function leapOk(v1,v2,aug){
   for(let i=0;i<4;i++){const st=v2.d[i]-v1.d[i],sm=v2.m[i]-v1.m[i],as=Math.abs(sm);
-    if(Math.abs(st)===1&&as===3)return false;if(Math.abs(st)===3&&as===6)return false;
+    if(!aug&&Math.abs(st)===1&&as===3)return false;if(!aug&&Math.abs(st)===3&&as===6)return false;
     if(i>0&&as>(i===3?9:8))return false;if(i===0&&as>12)return false}
   return true;
 }
@@ -310,7 +318,9 @@ function errTypes(lv){
   if(lv>=3)t.push('cruce','separacion');
   if(lv>=4)t.push('sensibleDup');
   if(lv>=5)t.push('directas','contrario','sensibleNoResolta');
-  if(lv>=6)t.push('setimaNoResolta');
+  if(lv>=6)t.push('setimaNoResolta','superposicion');
+  if(lv>=7)t.push('saltoAumentado');
+  if(lv>=8)t.push('falsaRelacion');
   return t;
 }
 function genCazaquintas(lv){
@@ -327,8 +337,8 @@ function genCazaquintas(lv){
     for(const i of shuffle([...Array(len).keys()])){
       for(const cand of shuffle(allVoicings(ch[i]))){
         if(!cand.gen)continue;
-        if(i>0&&!leapOk(v[i-1],cand))continue;
-        if(i<len-1&&!leapOk(cand,v[i+1]))continue;
+        const ag=t==='saltoAumentado';if(i>0&&!leapOk(v[i-1],cand,ag))continue;
+        if(i<len-1&&!leapOk(cand,v[i+1],ag))continue;
         const errs=cand.single.map(e=>({...e,at:[i]}));
         if(i>0)pairErrs(v[i-1],cand,ch[i-1],ch[i]).forEach(e=>errs.push({...e,at:[i-1,i]}));
         if(i<len-1)pairErrs(cand,v[i+1],ch[i],ch[i+1]).forEach(e=>errs.push({...e,at:[i,i+1]}));
