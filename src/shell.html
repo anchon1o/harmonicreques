@@ -148,13 +148,25 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:4px 0 8px}
 .thb span{display:flex;flex-direction:column;line-height:1.2}.thb b{font:800 18px Lexend,Figtree,sans-serif}.thb small{font-size:13px;opacity:.85}
 .skip{color:#3b2a20;font-weight:700;padding:8px 12px;border-radius:12px;background:rgba(59,42,32,.08)}
 .bub{position:relative;margin:14px 16px 0;background:#fff;color:#3b2a20;border:3px solid #3b2a20;border-radius:22px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;z-index:2}
-.bub p{margin:0;font:600 18px/1.35 Figtree,sans-serif}
+.bub p{margin:0;font:600 16.5px/1.35 Figtree,sans-serif}
 .bub::after{content:'';position:absolute;left:var(--tx);bottom:-17px;width:24px;height:24px;background:#fff;border:3px solid #3b2a20;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg);transition:left .35s}
 .bub.all::after{display:none}
 .bub.pop{animation:pop .3s ease-out}
 @keyframes pop{from{transform:scale(.92);opacity:.3}}
 .inx{align-self:flex-end;height:44px;padding:0 20px;border-radius:14px;background:#d9503f;color:#fff;font-weight:800}
 .istage{flex:1;width:100%;min-height:0;display:block}
+.lbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end;gap:4px;padding:0 10px 0 0}
+.lbody .istage{height:100%}
+.exc{align-self:center;position:relative;background:#fffdf8;border:3px solid #3b2a20;border-radius:18px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:4px;color:#3b2a20}
+.exc.pop{animation:pop .3s ease-out}
+.exs .score{height:auto;max-height:200px;display:block}
+.exl{display:flex;justify-content:space-around;gap:4px;font-size:17px;flex-wrap:wrap}
+.exl .x{color:#c8264a}.exl .ok{color:#13a35a}
+.leg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;padding:0 4px 0 2px;max-width:calc(100% - 40px)}
+.leg span{display:flex;align-items:center;gap:4px}.leg i{width:11px;height:11px;border-radius:50%;border:1.5px solid #3b2a20;display:inline-block}
+.exp{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:#0d1b2a;display:grid;place-items:center}
+.exp .spk{width:18px}
+.score .nt.hlg{fill:#13a35a}.score .hlsg{stroke:#13a35a}.score .hlL.ok{stroke:#13a35a}
 .sk{transform:translateY(520px);transition:transform .9s cubic-bezier(.3,1.45,.5,1)}
 .sk.in{transform:none}
 .bob{transform-box:fill-box;transform-origin:30% 100%}
