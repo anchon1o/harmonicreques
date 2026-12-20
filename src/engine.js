@@ -444,4 +444,37 @@ function genBaixo(lv){
   }
   return null;
 }
-if(typeof module!=='undefined')Object.assign(module.exports,{genRace,genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});
+
+// ===== Modulación con acorde pivote =====
+const sameKey=(a,b)=>a.sig===b.sig&&a.minor===b.minor;
+function scalePcs(k){const s=new Set();for(let d=1;d<=7;d++){const n=scaleNote(k,d);s.add(pcOf(n));if(k.minor&&d===7)s.add((pcOf(n)+1)%12)}return s}
+function genModulation(lv){
+  const base=['I','II','III','IV','V','VI','V7','II6','IV6','I6'];
+  const voc=k=>base.filter(t=>!(k.minor&&t==='II'));
+  for(let tries=0;tries<120;tries++){
+    const kA=randKey(lv);
+    const cand=[[1,0],[-1,0],[0,1]].concat(lv>=7?[[1,1],[-1,1]]:[]).map(([d,f])=>makeKey(kA.sig+d,f?!kA.minor:kA.minor)).filter(k=>Math.abs(k.sig)<=7);
+    const kB=rnd(cand);
+    const tri=k=>['I','II','III','IV','V','VI'].filter(t=>!(k.minor&&t==='II')).map(t=>({t,s:buildChord(k,t).tones.map(x=>x.pc).sort().join()}));
+    const piv=[];for(const a of tri(kA))for(const b of tri(kB))if(a.s===b.s&&a.t!=='I'&&!['I','V'].includes(b.t))piv.push([a.t,b.t]);
+    if(!piv.length)continue;
+    const [tA,tB]=rnd(piv);
+    const vA=voc(kA),vB=voc(kB);
+    let A=null;
+    if(nexts('I',vA).includes(tA)&&Math.random()<.5)A=['I',tA];
+    else{const m=shuffle(nexts('I',vA)).find(x=>x!==tA&&nexts(x,vA).includes(tA));A=m?['I',m,tA]:(nexts('I',vA).includes(tA)?['I',tA]:null)}
+    if(!A)continue;
+    const mid={II:[],IV:[],VI:[rnd(['II6','IV'].filter(t=>vB.includes(t)))],III:['IV']}[tB];
+    const B=mid.concat(['V7','I']);
+    const chords=A.map(t=>buildChord(kA,t)).concat(B.map(t=>buildChord(kB,t)));
+    const sc=scalePcs(kA);if(chords[A.length].tones.every(x=>sc.has(x.pc)))continue;
+    const v=voiceProg(chords);if(!v)continue;
+    let opts=[kB];
+    for(const k of shuffle(cand.concat([[1,1],[-1,1],[2,0],[-2,0]].map(([d,f])=>makeKey(kA.sig+d,f?!kA.minor:kA.minor))))){if(opts.length>=4)break;if(Math.abs(k.sig)>7||sameKey(k,kA)||opts.some(o=>sameKey(o,k)))continue;opts.push(k)}
+    opts=shuffle(opts);
+    return {key:kA,keyB:kB,prog:A.concat(B),chords,voicings:v,piv:A.length-1,tA,tB,opts,ans:opts.findIndex(o=>sameKey(o,kB))};
+  }
+  return null;
+}
+
+if(typeof module!=='undefined')Object.assign(module.exports,{genModulation,genRace,genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});
