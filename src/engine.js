@@ -477,4 +477,70 @@ function genModulation(lv){
   return null;
 }
 
-if(typeof module!=='undefined')Object.assign(module.exports,{genModulation,genRace,genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});
+// ===== Notas estrañas =====
+function noteFromD(k,d){const L=((d%7)+7)%7;return {L,a:k.sigAcc(L),o:Math.floor(d/7)}}
+function nctTypes(lv){const t=['paso','floreo'];if(lv>=4)t.push('anticipacion','retardo');if(lv>=7)t.push('apoiatura');return t}
+function genNCT(lv){
+  const types=nctTypes(lv);
+  for(let tries=0;tries<80;tries++){
+    const key=randKey(lv),len=lv<4?4:5;
+    const p=randProg(lv,key,len);if(!p)continue;
+    const ch=p.map(t=>buildChord(key,t));const v=voiceProg(ch);if(!v)continue;
+    const t=rnd(types);
+    const voices=lv<4?[3]:lv<7?shuffle([3,2,1]):shuffle([3,2,1,0]);
+    const inCh=(c,n)=>c.tones.some(x=>x.pc===pcOf(n));
+    const fits=(vv,vo,n)=>{const m=midiOf(n);return (vo===0||m>vv.m[vo-1])&&(vo===3||m<vv.m[vo+1])};
+    for(const i of shuffle([...Array(len-1).keys()]))for(const vo of voices){
+      if(vo===0&&!['paso','floreo'].includes(t))continue;
+      const a=v[i].n[vo],b=v[i+1].n[vo],da=dposOf(a),db=dposOf(b),ma=midiOf(a),mb=midiOf(b);
+      let r=null;
+      if(t==='paso'&&Math.abs(db-da)===2){const nn=noteFromD(key,(da+db)/2),mn=midiOf(nn);
+        const s1=Math.abs(mn-ma),s2=Math.abs(mb-mn);if(s1>=1&&s1<=2&&s2>=1&&s2<=2&&!inCh(ch[i],nn)&&fits(v[i],vo,nn))r={ci:i,half:1,note:nn}}
+      else if(t==='floreo'&&da===db&&ma===mb){for(const dir of shuffle([1,-1])){const nn=noteFromD(key,da+dir),s=Math.abs(midiOf(nn)-ma);
+        if(s>=1&&s<=2&&!inCh(ch[i],nn)&&fits(v[i],vo,nn)){r={ci:i,half:1,note:nn};break}}}
+      else if(t==='anticipacion'&&Math.abs(db-da)===1&&!inCh(ch[i],b)&&fits(v[i],vo,b))r={ci:i,half:1,note:{L:b.L,a:b.a,o:b.o}};
+      else if(t==='retardo'&&db===da-1&&ma-mb>=1&&ma-mb<=2&&!inCh(ch[i+1],a)&&fits(v[i+1],vo,a))r={ci:i+1,half:0,note:{L:a.L,a:a.a,o:a.o},tie:true};
+      else if(t==='apoiatura'){const nn=noteFromD(key,db+1),mn=midiOf(nn),s=mn-mb;
+        if(s>=1&&s<=2&&!inCh(ch[i+1],nn)&&Math.abs(mn-ma)>=3&&fits(v[i+1],vo,nn))r={ci:i+1,half:0,note:nn}}
+      if(r){r.v=vo;r.type=t;return {key,chords:ch,voicings:v,prog:p,nct:r,types}}
+    }
+  }
+  return null;
+}
+// ===== Completa as voces =====
+function genVoz(lv){
+  for(let tries=0;tries<60;tries++){
+    const key=randKey(lv),len=lv<4?4:5;
+    const p=randProg(lv,key,len);if(!p)continue;
+    const ch=p.map(t=>buildChord(key,t));const v=voiceProg(ch);if(!v)continue;
+    return {key,chords:ch,sol:v,prog:p};
+  }
+  return null;
+}
+function vozCands(q,ci,vo,lv){
+  const c=q.chords[ci];let out=candNotes(c,vo);
+  if(lv>=6){for(let d=0;d<60;d++){const n=noteFromD(q.key,d),m=midiOf(n);if(m>=RANGE[vo][0]&&m<=RANGE[vo][1]&&!out.some(x=>midiOf(x)===m&&x.L===n.L))out.push(n)}}
+  return out.map(n=>({L:n.L,a:n.a,o:n.o})).sort((x,y)=>midiOf(x)-midiOf(y)||x.L-y.L);
+}
+function checkVoz(q,user){
+  const E=[],ch=q.chords,n=ch.length;const vs=[];
+  for(let i=0;i<n;i++){
+    const u=user[i],B=q.sol[i].n[0],S=q.sol[i].n[3];
+    if(!u.t||!u.a){E.push({t:'vacio',at:[i],v:[!u.t?1:2]});vs.push(null);continue}
+    const ns=[B,u.t,u.a,S].map(x=>({L:x.L,a:x.a,o:x.o}));const v=mkV(ns);vs.push(v);
+    const c=ch[i];
+    const roles=ns.map(x=>{const t=c.tones.find(y=>y.pc===pcOf(x));return t?t.role:null});
+    [1,2].forEach(k=>{if(!roles[k])E.push({t:'notaAllea',at:[i],v:[k]})});
+    singleErrs(v,c).forEach(x=>E.push({...x,at:[i]}));
+    if(roles.every(Boolean)){
+      const has=r=>roles.includes(r),cnt=r=>roles.filter(x=>x===r).length;
+      const lastAfterV7=i>0&&c.deg===1&&!c.sec&&ch[i-1].sev;
+      if(!has('R')||!has('3')||(c.sev&&!has('7'))||(!c.sev&&!has('5')&&!lastAfterV7))E.push({t:'incompleto',at:[i],v:[1,2]});
+      if(cnt('7')>1)E.push({t:'septimaDup',at:[i],v:[0,1,2,3].filter(k=>roles[k]==='7')});
+    }
+  }
+  for(let i=1;i<n;i++){if(vs[i-1]&&vs[i])pairErrs(vs[i-1],vs[i],ch[i-1],ch[i]).forEach(x=>E.push({...x,at:[i-1,i]}))}
+  return E;
+}
+
+if(typeof module!=='undefined')Object.assign(module.exports,{genNCT,genVoz,vozCands,checkVoz,nctTypes,genModulation,genRace,genCazaquintas,genCadencia,genCifra,genBaixo,errTypes,cadTypes});
